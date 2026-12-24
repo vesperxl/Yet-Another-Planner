@@ -1,4 +1,4 @@
-package com.myname.mymodid;
+package com.vesperxl.gtnhplanner;
 
 import java.io.File;
 

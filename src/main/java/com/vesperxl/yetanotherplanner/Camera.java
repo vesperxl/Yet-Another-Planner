@@ -1,4 +1,4 @@
-package com.vesperxl.gtnhplanner;
+package com.vesperxl.yetanotherplanner;
 
 public class Camera {
 

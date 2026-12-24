@@ -1,4 +1,4 @@
-package com.vesperxl.gtnhplanner;
+package com.vesperxl.yetanotherplanner;
 
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -10,15 +10,19 @@ import cpw.mods.fml.common.event.FMLPostInitializationEvent;
 import cpw.mods.fml.common.event.FMLPreInitializationEvent;
 import cpw.mods.fml.common.event.FMLServerStartingEvent;
 
-@Mod(modid = GtnhPlanner.MODID, version = Tags.VERSION, name = "GtnhPlanner", acceptedMinecraftVersions = "[1.7.10]")
-public class GtnhPlanner {
+@Mod(
+    modid = YetAnotherPlanner.MODID,
+    version = Tags.VERSION,
+    name = "YetAnotherPlanner",
+    acceptedMinecraftVersions = "[1.7.10]")
+public class YetAnotherPlanner {
 
-    public static final String MODID = "gtnhplanner";
+    public static final String MODID = "yetanotherplanner";
     public static final Logger LOG = LogManager.getLogger(MODID);
 
     @SidedProxy(
-        clientSide = "com.vesperxl.gtnhplanner.ClientProxy",
-        serverSide = "com.vesperxl.gtnhplanner.CommonProxy")
+        clientSide = "com.vesperxl.yetanotherplanner.ClientProxy",
+        serverSide = "com.vesperxl.yetanotherplanner.CommonProxy")
     public static CommonProxy proxy;
 
     @Mod.EventHandler

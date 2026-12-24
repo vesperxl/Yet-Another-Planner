@@ -1,4 +1,4 @@
-package com.vesperxl.gtnhplanner;
+package com.vesperxl.yetanotherplanner;
 
 import net.minecraft.client.settings.KeyBinding;
 
@@ -15,14 +15,14 @@ import cpw.mods.fml.common.gameevent.InputEvent;
 public class ClientProxy extends CommonProxy {
 
     private static final KeyBinding OPEN_KEY = new KeyBinding(
-        "key.gtnhplanner.open",
+        "key.yetanotherplanner.open",
         Keyboard.KEY_F8,
-        "key.categories.gtnhplanner");
+        "key.categories.yetanotherplanner");
 
     @Override
     public void init(FMLInitializationEvent event) {
         super.init(event);
-        GtnhPlanner.LOG.info("Client starting");
+        YetAnotherPlanner.LOG.info("Client starting");
         ClientRegistry.registerKeyBinding(OPEN_KEY);
         FMLCommonHandler.instance()
             .bus()

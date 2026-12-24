@@ -1,4 +1,4 @@
-package com.vesperxl.gtnhplanner;
+package com.vesperxl.yetanotherplanner;
 
 import org.jetbrains.annotations.Nullable;
 

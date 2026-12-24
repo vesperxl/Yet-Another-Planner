@@ -1,4 +1,4 @@
-package com.vesperxl.gtnhplanner;
+package com.vesperxl.yetanotherplanner;
 
 import cpw.mods.fml.common.event.FMLInitializationEvent;
 import cpw.mods.fml.common.event.FMLPostInitializationEvent;
@@ -12,8 +12,8 @@ public class CommonProxy {
     public void preInit(FMLPreInitializationEvent event) {
         Config.synchronizeConfiguration(event.getSuggestedConfigurationFile());
 
-        GtnhPlanner.LOG.info(Config.greeting);
-        GtnhPlanner.LOG.info("I am GtnhPlanner at version " + Tags.VERSION);
+        YetAnotherPlanner.LOG.info(Config.greeting);
+        YetAnotherPlanner.LOG.info("I am YAPlanner at version " + Tags.VERSION);
     }
 
     // load "Do your mod setup. Build whatever data structures you care about. Register recipes." (Remove if not needed)

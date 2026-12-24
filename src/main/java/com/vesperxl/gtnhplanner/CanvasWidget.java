@@ -8,6 +8,7 @@ import com.cleanroommc.modularui.api.widget.Interactable;
 import com.cleanroommc.modularui.drawable.GuiDraw;
 import com.cleanroommc.modularui.screen.viewport.ModularGuiContext;
 import com.cleanroommc.modularui.theme.WidgetThemeEntry;
+import com.cleanroommc.modularui.utils.Color;
 import com.cleanroommc.modularui.widget.Widget;
 import com.cleanroommc.modularui.widget.sizer.Area;
 
@@ -16,8 +17,10 @@ public class CanvasWidget extends Widget<CanvasWidget> implements IDraggable, In
     private static final int GRID = 20;
     private static final int BACKGROUND = 0xFF141414;
     private static final int DOT = 0xFF43464D;
+    private static final int DOT_SIZE = 2;
     private static final float MAX_FRAME_MS = 48f;
     private static final int MIN_DOT_SPACING = 6;
+    private static final int FULL_DOT_SPACING = 12;
     private static final float MAX_RELEASE_DELAY_MS = 90f;
     private boolean moving;
 
@@ -45,11 +48,16 @@ public class CanvasWidget extends Widget<CanvasWidget> implements IDraggable, In
         float spacing = GRID * camera.getZoom();
         if (spacing < MIN_DOT_SPACING) return;
 
-        float startX = camera.getPanX() % spacing;
-        float startY = camera.getPanY() % spacing;
-        for (float x = startX; x < width; x += spacing) {
-            for (float y = startY; y < height; y += spacing) {
-                GuiDraw.drawRect(x, y, 1, 1, DOT);
+        int size = Math.max(1, Math.round(DOT_SIZE * camera.getZoom()));
+
+        float startX = (camera.getPanX() % spacing) - spacing;
+        float startY = (camera.getPanY() % spacing) - spacing;
+
+        float opacity = Math.min(1f, (spacing - MIN_DOT_SPACING) / (FULL_DOT_SPACING - MIN_DOT_SPACING));
+        int color = Color.withAlpha(DOT, opacity);
+        for (float x = startX; x < width + size; x += spacing) {
+            for (float y = startY; y < height + size; y += spacing) {
+                GuiDraw.drawRect(x - size / 2f, y - size / 2f, size, size, color);
             }
         }
     }

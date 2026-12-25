@@ -1,4 +1,4 @@
-package com.vesperxl.yetanotherplanner;
+package com.vesperxl.yetanotherplanner.ui.canvas;
 
 public class Camera {
 

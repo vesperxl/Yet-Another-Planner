@@ -1,18 +1,20 @@
-package com.vesperxl.yetanotherplanner;
+package com.vesperxl.yetanotherplanner.ui.canvas;
 
 import org.jetbrains.annotations.Nullable;
 
 import com.cleanroommc.modularui.api.UpOrDown;
+import com.cleanroommc.modularui.api.layout.IViewport;
+import com.cleanroommc.modularui.api.layout.IViewportStack;
 import com.cleanroommc.modularui.api.widget.IDraggable;
 import com.cleanroommc.modularui.api.widget.Interactable;
 import com.cleanroommc.modularui.drawable.GuiDraw;
 import com.cleanroommc.modularui.screen.viewport.ModularGuiContext;
 import com.cleanroommc.modularui.theme.WidgetThemeEntry;
 import com.cleanroommc.modularui.utils.Color;
-import com.cleanroommc.modularui.widget.Widget;
+import com.cleanroommc.modularui.widget.ParentWidget;
 import com.cleanroommc.modularui.widget.sizer.Area;
 
-public class CanvasWidget extends Widget<CanvasWidget> implements IDraggable, Interactable {
+public class CanvasWidget extends ParentWidget<CanvasWidget> implements IDraggable, Interactable, IViewport {
 
     private static final int GRID = 20;
     private static final int BACKGROUND = 0xFF141414;
@@ -41,6 +43,12 @@ public class CanvasWidget extends Widget<CanvasWidget> implements IDraggable, In
         GuiDraw.drawRect(0, 0, width, height, BACKGROUND);
         drawDots(width, height);
 
+    }
+
+    @Override
+    public void transformChildren(IViewportStack stack) {
+        stack.translate(camera.getPanX(), camera.getPanY());
+        stack.scale(camera.getZoom(), camera.getZoom());
     }
 
     private void drawDots(int width, int height) {

@@ -1,5 +1,10 @@
 package com.vesperxl.yetanotherplanner.ui;
 
+import java.util.List;
+
+import net.minecraft.init.Items;
+import net.minecraft.item.ItemStack;
+
 import org.jetbrains.annotations.NotNull;
 
 import com.cleanroommc.modularui.api.drawable.IKey;
@@ -7,6 +12,7 @@ import com.cleanroommc.modularui.screen.CustomModularScreen;
 import com.cleanroommc.modularui.screen.ModularPanel;
 import com.cleanroommc.modularui.screen.viewport.ModularGuiContext;
 import com.vesperxl.yetanotherplanner.YetAnotherPlanner;
+import com.vesperxl.yetanotherplanner.model.Port;
 import com.vesperxl.yetanotherplanner.ui.canvas.CanvasWidget;
 
 public class PlannerScreen extends CustomModularScreen {
@@ -17,12 +23,33 @@ public class PlannerScreen extends CustomModularScreen {
 
     @Override
     public @NotNull ModularPanel buildUI(ModularGuiContext context) {
+
         ModularPanel panel = ModularPanel.defaultPanel("planner_main")
             .fullScreenInvisible()
             .child(
                 new CanvasWidget().full()
-                    .addCard("Electric Blast Furnace", 40, 40)
-                    .addCard("Chemical Reactor", 400, 40))
+                    .addCard(
+                        "Electric Blast Furnace",
+                        40,
+                        40,
+                        2,
+                        List.of(
+                            new Port(new ItemStack(Items.iron_ingot), 10),
+                            new Port(new ItemStack(Items.coal), 1),
+                            new Port(new ItemStack(Items.carrot), 12),
+                            new Port(new ItemStack(Items.bed), 1),
+                            new Port(new ItemStack(Items.redstone), 20000)),
+                        List.of(new Port(new ItemStack(Items.gold_ingot), 10)))
+                    .addCard(
+                        "Chemical Reactor",
+                        400,
+                        40,
+                        4,
+                        List.of(new Port(new ItemStack(Items.iron_ingot), 10)),
+                        List.of(
+                            new Port(new ItemStack(Items.diamond), 10),
+                            new Port(new ItemStack(Items.glowstone_dust), 1))))
+
             .child(
                 IKey.str("Yet Another Planner")
                     .color(0xFFF5F5F5)

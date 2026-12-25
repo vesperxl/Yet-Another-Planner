@@ -1,5 +1,7 @@
 package com.vesperxl.yetanotherplanner.ui.canvas;
 
+import java.util.List;
+
 import org.jetbrains.annotations.Nullable;
 
 import com.cleanroommc.modularui.api.UpOrDown;
@@ -13,6 +15,7 @@ import com.cleanroommc.modularui.theme.WidgetThemeEntry;
 import com.cleanroommc.modularui.utils.Color;
 import com.cleanroommc.modularui.widget.ParentWidget;
 import com.cleanroommc.modularui.widget.sizer.Area;
+import com.vesperxl.yetanotherplanner.model.Port;
 import com.vesperxl.yetanotherplanner.ui.card.MachineCardWidget;
 
 public class CanvasWidget extends ParentWidget<CanvasWidget> implements IDraggable, Interactable, IViewport {
@@ -160,8 +163,9 @@ public class CanvasWidget extends ParentWidget<CanvasWidget> implements IDraggab
         return (System.nanoTime() - lastDragNanos) / 1_000_000f;
     }
 
-    public CanvasWidget addCard(String title, int worldX, int worldY) {
-        return child(new MachineCardWidget(title, worldX, worldY, camera, this));
+    public CanvasWidget addCard(String title, int worldX, int worldY, double duration, List<Port> inputs,
+        List<Port> outputs) {
+        return child(new MachineCardWidget(title, worldX, worldY, duration, inputs, outputs, camera, this));
     }
 
     public void select(MachineCardWidget card) {

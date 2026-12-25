@@ -1,8 +1,6 @@
 package com.vesperxl.yetanotherplanner.ui.card;
 
-import net.minecraft.init.Blocks;
-import net.minecraft.init.Items;
-import net.minecraft.item.ItemStack;
+import java.util.List;
 
 import org.jetbrains.annotations.Nullable;
 
@@ -12,13 +10,14 @@ import com.cleanroommc.modularui.screen.viewport.ModularGuiContext;
 import com.cleanroommc.modularui.theme.WidgetThemeEntry;
 import com.cleanroommc.modularui.widget.ParentWidget;
 import com.cleanroommc.modularui.widget.sizer.Area;
+import com.vesperxl.yetanotherplanner.model.Port;
 import com.vesperxl.yetanotherplanner.ui.canvas.Camera;
 import com.vesperxl.yetanotherplanner.ui.canvas.CanvasWidget;
 
 public class MachineCardWidget extends ParentWidget<MachineCardWidget> implements IDraggable {
 
     private static final int WIDTH = 320;
-    private static final int HEIGHT = 160;
+    private static final int MIN_HEIGHT = 160;
     private static final int SURFACE = 0xFF23252A;
     private static final int EDGE = 0xFF34363C;
     private static final int SEPARATOR = 0xFF2C2E34;
@@ -29,35 +28,43 @@ public class MachineCardWidget extends ParentWidget<MachineCardWidget> implement
     private static final int TITLE_Y = 11;
     private static final float TITLE_SCALE = 1.5f;
     private static final int STEP = 10;
+    private static final int PORT_MARGIN = 4;
+    private static final int FIRST_PORT_Y = 41;
+    private static final int LINE_HEIGHT = PortWidget.HEIGHT + 2;
 
+    private final int height;
     private final Camera camera;
     private final String title;
     private boolean moving;
     private int lastMouseX, lastMouseY;
     private float worldX, worldY;
     private final CanvasWidget canvas;
+    private final double duration;
 
-    public MachineCardWidget(String title, float worldX, float worldY, Camera camera, CanvasWidget canvas) {
+    public MachineCardWidget(String title, float worldX, float worldY, double duration, List<Port> inputs,
+        List<Port> outputs, Camera camera, CanvasWidget canvas) {
         this.title = title;
         pos(snap(worldX), snap(worldY));
-        size(WIDTH, HEIGHT);
         this.worldX = snap(worldX);
         this.worldY = snap(worldY);
+        this.duration = duration;
         this.camera = camera;
         this.canvas = canvas;
-        child(new PortWidget(4, 41, new ItemStack(Blocks.light_weighted_pressure_plate), 999, false));
-        child(new PortWidget(WIDTH - 4 - PortWidget.WIDTH, 41, new ItemStack(Items.golden_chestplate), 1000, true));
+        addPorts(inputs, false);
+        addPorts(outputs, true);
+        this.height = Math.max(FIRST_PORT_Y + Math.max(inputs.size(), outputs.size()) * LINE_HEIGHT + 2, MIN_HEIGHT);
+        size(WIDTH, height);
 
     }
 
     @Override
     public void draw(ModularGuiContext context, WidgetThemeEntry<?> widgetTheme) {
-        GuiDraw.drawRect(0, 0, WIDTH, HEIGHT, SURFACE);
-        GuiDraw.drawBorderInsideXYWH(0, 0, WIDTH, HEIGHT, EDGE);
+        GuiDraw.drawRect(0, 0, WIDTH, height, SURFACE);
+        GuiDraw.drawBorderInsideXYWH(0, 0, WIDTH, height, EDGE);
         GuiDraw.drawRect(1, HEADER_HEIGHT, WIDTH - 2, 1, SEPARATOR);
         GuiDraw.drawText(title, TITLE_X, TITLE_Y, TITLE_SCALE, TEXT, true);
         if (isHovering() || canvas.isSelected(this)) {
-            GuiDraw.drawBorderOutsideXYWH(0, 0, WIDTH, HEIGHT, 1, ACCENT);
+            GuiDraw.drawBorderOutsideXYWH(0, 0, WIDTH, height, 1, ACCENT);
         }
 
     }
@@ -109,6 +116,15 @@ public class MachineCardWidget extends ParentWidget<MachineCardWidget> implement
     @Override
     public boolean canHover() {
         return true;
+    }
+
+    private void addPorts(List<Port> ports, boolean output) {
+        int x = output ? WIDTH - PORT_MARGIN - PortWidget.WIDTH : PORT_MARGIN;
+        int y = FIRST_PORT_Y;
+        for (Port port : ports) {
+            child(new PortWidget(x, y, port.item(), port.amount() / duration, output));
+            y += LINE_HEIGHT;
+        }
     }
 
     private void rememberMouse() {

@@ -12,7 +12,7 @@ import com.vesperxl.yetanotherplanner.format.RateFormat;
 public class PortWidget extends Widget<PortWidget> {
 
     public static final int WIDTH = 112;
-    private static final int HEIGHT = 38;
+    public static final int HEIGHT = 38;
     private static final int BACKGROUND = 0xFF2B2D33;
     private static final int BORDER = 0xFF121418;
     private static final int RATE_COLOR = 0xFFE8E9EE;
@@ -56,12 +56,12 @@ public class PortWidget extends Widget<PortWidget> {
         String strRate = RateFormat.format(rate);
 
         float rateWidth = textWidth(strRate) * RATE_SCALE;
-        float totalWidth = rateWidth + 2 + textWidth(unit);
+        float totalWidth = rateWidth + 1 + textWidth(unit);
         float startX = textX(totalWidth);
 
         GuiDraw.drawText(strRate, startX, 8, RATE_SCALE, RATE_COLOR, true);
 
-        GuiDraw.drawText(unit, startX + rateWidth + 2, 12, 1f, NAME_COLOR, true);
+        GuiDraw.drawText(unit, startX + rateWidth + 1, 12, 1f, NAME_COLOR, true);
     }
 
     private void drawName() {

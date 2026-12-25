@@ -1,5 +1,6 @@
 package com.vesperxl.yetanotherplanner.ui.card;
 
+import net.minecraft.init.Blocks;
 import net.minecraft.init.Items;
 import net.minecraft.item.ItemStack;
 
@@ -44,8 +45,8 @@ public class MachineCardWidget extends ParentWidget<MachineCardWidget> implement
         this.worldY = snap(worldY);
         this.camera = camera;
         this.canvas = canvas;
-        child(new PortWidget(4, 41, new ItemStack(Items.iron_ingot), 12.5, false));
-        child(new PortWidget(WIDTH - 4 - PortWidget.WIDTH, 41, new ItemStack(Items.gold_ingot), 12.5, true));
+        child(new PortWidget(4, 41, new ItemStack(Blocks.light_weighted_pressure_plate), 999, false));
+        child(new PortWidget(WIDTH - 4 - PortWidget.WIDTH, 41, new ItemStack(Items.golden_chestplate), 1000, true));
 
     }
 

@@ -9,6 +9,7 @@ import com.cleanroommc.modularui.theme.WidgetThemeEntry;
 import com.cleanroommc.modularui.widget.Widget;
 import com.cleanroommc.modularui.widget.sizer.Area;
 import com.vesperxl.yetanotherplanner.ui.canvas.Camera;
+import com.vesperxl.yetanotherplanner.ui.canvas.CanvasWidget;
 
 public class MachineCardWidget extends Widget<MachineCardWidget> implements IDraggable {
 
@@ -30,14 +31,16 @@ public class MachineCardWidget extends Widget<MachineCardWidget> implements IDra
     private boolean moving;
     private int lastMouseX, lastMouseY;
     private float worldX, worldY;
+    private final CanvasWidget canvas;
 
-    public MachineCardWidget(String title, float worldX, float worldY, Camera camera) {
+    public MachineCardWidget(String title, float worldX, float worldY, Camera camera, CanvasWidget canvas) {
         this.title = title;
         pos(snap(worldX), snap(worldY));
         size(WIDTH, HEIGHT);
         this.worldX = snap(worldX);
         this.worldY = snap(worldY);
         this.camera = camera;
+        this.canvas = canvas;
     }
 
     @Override
@@ -46,7 +49,7 @@ public class MachineCardWidget extends Widget<MachineCardWidget> implements IDra
         GuiDraw.drawBorderInsideXYWH(0, 0, WIDTH, HEIGHT, EDGE);
         GuiDraw.drawRect(1, HEADER_HEIGHT, WIDTH - 2, 1, SEPARATOR);
         GuiDraw.drawText(title, TITLE_X, TITLE_Y, TITLE_SCALE, TEXT, true);
-        if (isHovering()) {
+        if (isHovering() || canvas.isSelected(this)) {
             GuiDraw.drawBorderOutsideXYWH(0, 0, WIDTH, HEIGHT, 1, ACCENT);
         }
     }
@@ -60,6 +63,7 @@ public class MachineCardWidget extends Widget<MachineCardWidget> implements IDra
     public boolean onDragStart(int button) {
         if (button == 1) return false;
         rememberMouse();
+        canvas.select(this);
         return true;
     }
 

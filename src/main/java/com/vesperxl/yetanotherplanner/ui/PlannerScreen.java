@@ -21,7 +21,8 @@ public class PlannerScreen extends CustomModularScreen {
             .fullScreenInvisible()
             .child(
                 new CanvasWidget().full()
-                    .addCard("Electric Blast Furnace", 40, 40))
+                    .addCard("Electric Blast Furnace", 40, 40)
+                    .addCard("Chemical Reactor", 400, 40))
             .child(
                 IKey.str("Yet Another Planner")
                     .color(0xFFF5F5F5)

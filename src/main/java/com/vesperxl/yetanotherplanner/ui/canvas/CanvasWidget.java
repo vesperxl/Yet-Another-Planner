@@ -34,6 +34,8 @@ public class CanvasWidget extends ParentWidget<CanvasWidget> implements IDraggab
     private long lastDragNanos = System.nanoTime();
     private float dragVelocityX = 0;
     private float dragVelocityY = 0;
+    private boolean dragged = false;
+    private MachineCardWidget selectedCard = null;
 
     @Override
     public void draw(ModularGuiContext context, WidgetThemeEntry<?> widgetTheme) {
@@ -78,6 +80,9 @@ public class CanvasWidget extends ParentWidget<CanvasWidget> implements IDraggab
 
     @Override
     public boolean onDragStart(int button) {
+
+        if (button == 1) return false;
+        dragged = false;
         rememberMouse();
         camera.stopGlide();
         lastDragNanos = System.nanoTime();
@@ -98,7 +103,9 @@ public class CanvasWidget extends ParentWidget<CanvasWidget> implements IDraggab
         }
 
         lastDragNanos = System.nanoTime();
-
+        if (dx != 0 || dy != 0) {
+            dragged = true;
+        }
         camera.move(dx, dy);
         rememberMouse();
     }
@@ -120,8 +127,13 @@ public class CanvasWidget extends ParentWidget<CanvasWidget> implements IDraggab
 
     @Override
     public void onDragEnd(boolean successful) {
+        if (!dragged) {
+            this.selectedCard = null;
+        }
+
         if (msSinceLastDrag() > MAX_RELEASE_DELAY_MS) return;
         camera.startGlide(dragVelocityX, dragVelocityY);
+
     }
 
     @Override
@@ -149,7 +161,14 @@ public class CanvasWidget extends ParentWidget<CanvasWidget> implements IDraggab
     }
 
     public CanvasWidget addCard(String title, int worldX, int worldY) {
-        return child(new MachineCardWidget(title, worldX, worldY, camera));
+        return child(new MachineCardWidget(title, worldX, worldY, camera, this));
     }
 
+    public void select(MachineCardWidget card) {
+        this.selectedCard = card;
+    }
+
+    public boolean isSelected(MachineCardWidget card) {
+        return card == this.selectedCard;
+    }
 }

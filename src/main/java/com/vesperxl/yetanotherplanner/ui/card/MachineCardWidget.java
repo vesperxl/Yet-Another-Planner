@@ -1,17 +1,20 @@
 package com.vesperxl.yetanotherplanner.ui.card;
 
+import net.minecraft.init.Items;
+import net.minecraft.item.ItemStack;
+
 import org.jetbrains.annotations.Nullable;
 
 import com.cleanroommc.modularui.api.widget.IDraggable;
 import com.cleanroommc.modularui.drawable.GuiDraw;
 import com.cleanroommc.modularui.screen.viewport.ModularGuiContext;
 import com.cleanroommc.modularui.theme.WidgetThemeEntry;
-import com.cleanroommc.modularui.widget.Widget;
+import com.cleanroommc.modularui.widget.ParentWidget;
 import com.cleanroommc.modularui.widget.sizer.Area;
 import com.vesperxl.yetanotherplanner.ui.canvas.Camera;
 import com.vesperxl.yetanotherplanner.ui.canvas.CanvasWidget;
 
-public class MachineCardWidget extends Widget<MachineCardWidget> implements IDraggable {
+public class MachineCardWidget extends ParentWidget<MachineCardWidget> implements IDraggable {
 
     private static final int WIDTH = 320;
     private static final int HEIGHT = 160;
@@ -41,6 +44,9 @@ public class MachineCardWidget extends Widget<MachineCardWidget> implements IDra
         this.worldY = snap(worldY);
         this.camera = camera;
         this.canvas = canvas;
+        child(new PortWidget(4, 41, new ItemStack(Items.iron_ingot), 12.5, false));
+        child(new PortWidget(WIDTH - 4 - PortWidget.WIDTH, 41, new ItemStack(Items.gold_ingot), 12.5, true));
+
     }
 
     @Override
@@ -52,6 +58,7 @@ public class MachineCardWidget extends Widget<MachineCardWidget> implements IDra
         if (isHovering() || canvas.isSelected(this)) {
             GuiDraw.drawBorderOutsideXYWH(0, 0, WIDTH, HEIGHT, 1, ACCENT);
         }
+
     }
 
     @Override
@@ -96,6 +103,11 @@ public class MachineCardWidget extends Widget<MachineCardWidget> implements IDra
     @Override
     public void setMoving(boolean moving) {
         this.moving = moving;
+    }
+
+    @Override
+    public boolean canHover() {
+        return true;
     }
 
     private void rememberMouse() {

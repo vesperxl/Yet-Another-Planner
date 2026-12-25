@@ -13,6 +13,7 @@ import com.cleanroommc.modularui.theme.WidgetThemeEntry;
 import com.cleanroommc.modularui.utils.Color;
 import com.cleanroommc.modularui.widget.ParentWidget;
 import com.cleanroommc.modularui.widget.sizer.Area;
+import com.vesperxl.yetanotherplanner.ui.card.MachineCardWidget;
 
 public class CanvasWidget extends ParentWidget<CanvasWidget> implements IDraggable, Interactable, IViewport {
 
@@ -145,6 +146,10 @@ public class CanvasWidget extends ParentWidget<CanvasWidget> implements IDraggab
 
     private float msSinceLastDrag() {
         return (System.nanoTime() - lastDragNanos) / 1_000_000f;
+    }
+
+    public CanvasWidget addCard(String title, int worldX, int worldY) {
+        return child(new MachineCardWidget(title, worldX, worldY, camera));
     }
 
 }

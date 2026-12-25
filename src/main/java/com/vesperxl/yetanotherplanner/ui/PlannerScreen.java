@@ -8,7 +8,6 @@ import com.cleanroommc.modularui.screen.ModularPanel;
 import com.cleanroommc.modularui.screen.viewport.ModularGuiContext;
 import com.vesperxl.yetanotherplanner.YetAnotherPlanner;
 import com.vesperxl.yetanotherplanner.ui.canvas.CanvasWidget;
-import com.vesperxl.yetanotherplanner.ui.card.MachineCardWidget;
 
 public class PlannerScreen extends CustomModularScreen {
 
@@ -22,7 +21,7 @@ public class PlannerScreen extends CustomModularScreen {
             .fullScreenInvisible()
             .child(
                 new CanvasWidget().full()
-                    .child(new MachineCardWidget("Electric Blast Furnace", 40, 40)))
+                    .addCard("Electric Blast Furnace", 40, 40))
             .child(
                 IKey.str("Yet Another Planner")
                     .color(0xFFF5F5F5)

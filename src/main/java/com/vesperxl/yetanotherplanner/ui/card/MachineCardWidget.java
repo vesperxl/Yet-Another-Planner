@@ -6,6 +6,7 @@ import java.util.List;
 import net.minecraft.item.ItemStack;
 
 import org.jetbrains.annotations.Nullable;
+import org.lwjgl.opengl.GL11;
 
 import com.cleanroommc.modularui.api.widget.IDraggable;
 import com.cleanroommc.modularui.drawable.GuiDraw;
@@ -65,6 +66,8 @@ public class MachineCardWidget extends ParentWidget<MachineCardWidget> implement
     @Override
     public void draw(ModularGuiContext context, WidgetThemeEntry<?> widgetTheme) {
 
+        // Items write depth: forget it, or cards below would hide this card's icons
+        GL11.glClear(GL11.GL_DEPTH_BUFFER_BIT);
         GuiDraw.drawRect(0, 0, WIDTH, height, SURFACE);
         GuiDraw.drawBorderInsideXYWH(0, 0, WIDTH, height, EDGE);
         GuiDraw.drawRect(1, HEADER_HEIGHT, WIDTH - 2, 1, SEPARATOR);

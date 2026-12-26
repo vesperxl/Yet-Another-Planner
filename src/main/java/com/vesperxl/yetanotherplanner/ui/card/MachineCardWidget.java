@@ -131,7 +131,7 @@ public class MachineCardWidget extends ParentWidget<MachineCardWidget> implement
         int x = output ? WIDTH - PORT_MARGIN - PortWidget.WIDTH : PORT_MARGIN;
         int y = FIRST_PORT_Y;
         for (Port port : ports) {
-            child(new PortWidget(x, y, port.item(), port.amount() / duration, output));
+            child(new PortWidget(x, y, port, this, output));
             y += LINE_HEIGHT;
         }
     }
@@ -204,6 +204,10 @@ public class MachineCardWidget extends ParentWidget<MachineCardWidget> implement
         } catch (NumberFormatException e) {
             // Invalid text: keep the previous limit
         }
+    }
+
+    public double getRate(Port port) {
+        return (port.amount() / duration) * getRunningMachines();
     }
 
 }

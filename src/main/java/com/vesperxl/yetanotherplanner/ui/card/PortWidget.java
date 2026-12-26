@@ -1,13 +1,13 @@
 package com.vesperxl.yetanotherplanner.ui.card;
 
 import net.minecraft.client.Minecraft;
-import net.minecraft.item.ItemStack;
 
 import com.cleanroommc.modularui.drawable.GuiDraw;
 import com.cleanroommc.modularui.screen.viewport.ModularGuiContext;
 import com.cleanroommc.modularui.theme.WidgetThemeEntry;
 import com.cleanroommc.modularui.widget.Widget;
 import com.vesperxl.yetanotherplanner.format.RateFormat;
+import com.vesperxl.yetanotherplanner.model.Port;
 import com.vesperxl.yetanotherplanner.ui.TextMetrics;
 
 public class PortWidget extends Widget<PortWidget> {
@@ -24,16 +24,16 @@ public class PortWidget extends Widget<PortWidget> {
     private static final int ICON_MARGIN = 3;
     private static final int MAX_TEXT_WIDTH = WIDTH - (TEXT_MARGIN + 2);
 
-    private final ItemStack item;
+    private final Port port;
+    private final MachineCardWidget card;
     private String unit = "/s";
-    private double rate;
     private final boolean output;
 
-    public PortWidget(int x, int y, ItemStack item, double rate, boolean output) {
+    public PortWidget(int x, int y, Port port, MachineCardWidget card, boolean output) {
         pos(x, y);
         size(WIDTH, HEIGHT);
-        this.item = item;
-        this.rate = rate;
+        this.port = port;
+        this.card = card;
         this.output = output;
 
     }
@@ -47,14 +47,14 @@ public class PortWidget extends Widget<PortWidget> {
     public void draw(ModularGuiContext context, WidgetThemeEntry<?> widgetTheme) {
         GuiDraw.drawRect(0, 0, WIDTH, HEIGHT, BACKGROUND);
         GuiDraw.drawBorderInsideXYWH(0, 0, WIDTH, HEIGHT, BORDER);
-        GuiDraw.drawItem(item, iconX(), ICON_MARGIN, ICON_SIZE, ICON_SIZE, 0);
+        GuiDraw.drawItem(port.item(), iconX(), ICON_MARGIN, ICON_SIZE, ICON_SIZE, 0);
         drawRate();
         drawName();
 
     }
 
     private void drawRate() {
-        String strRate = RateFormat.format(rate);
+        String strRate = RateFormat.format(card.getRate(port));
 
         float rateWidth = TextMetrics.width(strRate) * RATE_SCALE;
         float totalWidth = rateWidth + 1 + TextMetrics.width(unit);
@@ -66,7 +66,8 @@ public class PortWidget extends Widget<PortWidget> {
     }
 
     private void drawName() {
-        String name = item.getDisplayName();
+        String name = port.item()
+            .getDisplayName();
         float scale = TextMetrics.width(name) <= MAX_TEXT_WIDTH ? 1f : 0.75f;
         String shown = Minecraft.getMinecraft().fontRenderer.trimStringToWidth(name, (int) (MAX_TEXT_WIDTH / scale));
 

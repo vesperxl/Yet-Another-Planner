@@ -15,6 +15,8 @@ import com.vesperxl.yetanotherplanner.YetAnotherPlanner;
 import com.vesperxl.yetanotherplanner.model.Port;
 import com.vesperxl.yetanotherplanner.ui.canvas.CanvasWidget;
 
+import gregtech.api.enums.ItemList;
+
 public class PlannerScreen extends CustomModularScreen {
 
     public PlannerScreen() {
@@ -39,7 +41,8 @@ public class PlannerScreen extends CustomModularScreen {
                             new Port(new ItemStack(Items.carrot), 12),
                             new Port(new ItemStack(Items.bed), 1),
                             new Port(new ItemStack(Items.redstone), 20000)),
-                        List.of(new Port(new ItemStack(Items.gold_ingot), 10)))
+                        List.of(new Port(new ItemStack(Items.gold_ingot), 10)),
+                        ItemList.Machine_Multi_BlastFurnace.get(1))
                     .addCard(
                         "Chemical Reactor",
                         400,
@@ -48,7 +51,8 @@ public class PlannerScreen extends CustomModularScreen {
                         List.of(new Port(new ItemStack(Items.iron_ingot), 10)),
                         List.of(
                             new Port(new ItemStack(Items.diamond), 10),
-                            new Port(new ItemStack(Items.glowstone_dust), 1))))
+                            new Port(new ItemStack(Items.glowstone_dust), 1)),
+                        ItemList.Machine_LV_ChemicalReactor.get(1)))
 
             .child(
                 IKey.str("Yet Another Planner")

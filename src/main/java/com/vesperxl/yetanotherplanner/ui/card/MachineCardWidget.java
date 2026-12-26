@@ -2,6 +2,8 @@ package com.vesperxl.yetanotherplanner.ui.card;
 
 import java.util.List;
 
+import net.minecraft.item.ItemStack;
+
 import org.jetbrains.annotations.Nullable;
 
 import com.cleanroommc.modularui.api.widget.IDraggable;
@@ -42,7 +44,7 @@ public class MachineCardWidget extends ParentWidget<MachineCardWidget> implement
     private final double duration;
 
     public MachineCardWidget(String title, float worldX, float worldY, double duration, List<Port> inputs,
-        List<Port> outputs, Camera camera, CanvasWidget canvas) {
+        List<Port> outputs, Camera camera, CanvasWidget canvas, ItemStack machine) {
         this.title = title;
         pos(snap(worldX), snap(worldY));
         this.worldX = snap(worldX);
@@ -54,6 +56,7 @@ public class MachineCardWidget extends ParentWidget<MachineCardWidget> implement
         addPorts(outputs, true);
         this.height = Math.max(FIRST_PORT_Y + Math.max(inputs.size(), outputs.size()) * LINE_HEIGHT + 2, MIN_HEIGHT);
         size(WIDTH, height);
+        addMachine(machine);
 
     }
 
@@ -135,6 +138,15 @@ public class MachineCardWidget extends ParentWidget<MachineCardWidget> implement
     private int snap(float value) {
         int steps = Math.round(value / STEP);
         return steps * STEP;
+    }
+
+    private void addMachine(ItemStack machine) {
+        child(
+            new MachineWidget(
+                WIDTH / 2 - MachineWidget.WIDTH / 2,
+                FIRST_PORT_Y,
+                height - FIRST_PORT_Y - PORT_MARGIN,
+                machine));
     }
 
 }

@@ -2,6 +2,8 @@ package com.vesperxl.yetanotherplanner.ui.canvas;
 
 import java.util.List;
 
+import net.minecraft.item.ItemStack;
+
 import org.jetbrains.annotations.Nullable;
 
 import com.cleanroommc.modularui.api.UpOrDown;
@@ -164,8 +166,8 @@ public class CanvasWidget extends ParentWidget<CanvasWidget> implements IDraggab
     }
 
     public CanvasWidget addCard(String title, int worldX, int worldY, double duration, List<Port> inputs,
-        List<Port> outputs) {
-        return child(new MachineCardWidget(title, worldX, worldY, duration, inputs, outputs, camera, this));
+        List<Port> outputs, ItemStack machine) {
+        return child(new MachineCardWidget(title, worldX, worldY, duration, inputs, outputs, camera, this, machine));
     }
 
     public void select(MachineCardWidget card) {

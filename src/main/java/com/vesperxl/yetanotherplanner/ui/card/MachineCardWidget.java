@@ -1,5 +1,6 @@
 package com.vesperxl.yetanotherplanner.ui.card;
 
+import java.math.BigDecimal;
 import java.util.List;
 
 import net.minecraft.item.ItemStack;
@@ -42,7 +43,7 @@ public class MachineCardWidget extends ParentWidget<MachineCardWidget> implement
     private float worldX, worldY;
     private final CanvasWidget canvas;
     private final double duration;
-    private double machines = 88;
+    private double maxMachines = 0;
 
     public MachineCardWidget(String title, float worldX, float worldY, double duration, List<Port> inputs,
         List<Port> outputs, Camera camera, CanvasWidget canvas, ItemStack machine) {
@@ -63,6 +64,7 @@ public class MachineCardWidget extends ParentWidget<MachineCardWidget> implement
 
     @Override
     public void draw(ModularGuiContext context, WidgetThemeEntry<?> widgetTheme) {
+
         GuiDraw.drawRect(0, 0, WIDTH, height, SURFACE);
         GuiDraw.drawBorderInsideXYWH(0, 0, WIDTH, height, EDGE);
         GuiDraw.drawRect(1, HEADER_HEIGHT, WIDTH - 2, 1, SEPARATOR);
@@ -151,8 +153,54 @@ public class MachineCardWidget extends ParentWidget<MachineCardWidget> implement
                 this));
     }
 
-    public double getMachines() {
-        return this.machines;
+    public double getRunningMachines() {
+        if (isAutomatic()) return automaticMachines();
+        return maxMachines;
+    }
+
+    public boolean isAutomatic() {
+        return this.maxMachines == 0;
+    }
+
+    private double automaticMachines() {
+        return 1;
+    }
+
+    public void changeMaxMachines(int step) {
+
+        if (isAutomatic()) {
+            double running = getRunningMachines();
+            maxMachines = step > 0 ? Math.max(1, Math.ceil(running)) : Math.max(Math.ceil(running) - 1, 0);
+        } else {
+            maxMachines = Math.max(maxMachines + step, 0);
+        }
+    }
+
+    public double getMaxMachines() {
+        return maxMachines;
+    }
+
+    private void setMaxMachines(double count) {
+        maxMachines = Math.max(count, 0);
+    }
+
+    public String getLimitText() {
+        if (isAutomatic()) return "";
+        return BigDecimal.valueOf(getMaxMachines())
+            .stripTrailingZeros()
+            .toPlainString();
+    }
+
+    public void setLimitText(String text) {
+        if (text.isEmpty()) {
+            setMaxMachines(0);
+            return;
+        }
+        try {
+            setMaxMachines(Double.parseDouble(text));
+        } catch (NumberFormatException e) {
+            // Invalid text: keep the previous limit
+        }
     }
 
 }

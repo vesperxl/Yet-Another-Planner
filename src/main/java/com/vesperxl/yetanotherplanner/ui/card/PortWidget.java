@@ -8,6 +8,7 @@ import com.cleanroommc.modularui.screen.viewport.ModularGuiContext;
 import com.cleanroommc.modularui.theme.WidgetThemeEntry;
 import com.cleanroommc.modularui.widget.Widget;
 import com.vesperxl.yetanotherplanner.format.RateFormat;
+import com.vesperxl.yetanotherplanner.ui.TextMetrics;
 
 public class PortWidget extends Widget<PortWidget> {
 
@@ -55,8 +56,8 @@ public class PortWidget extends Widget<PortWidget> {
     private void drawRate() {
         String strRate = RateFormat.format(rate);
 
-        float rateWidth = textWidth(strRate) * RATE_SCALE;
-        float totalWidth = rateWidth + 1 + textWidth(unit);
+        float rateWidth = TextMetrics.width(strRate) * RATE_SCALE;
+        float totalWidth = rateWidth + 1 + TextMetrics.width(unit);
         float startX = textX(totalWidth);
 
         GuiDraw.drawText(strRate, startX, 8, RATE_SCALE, RATE_COLOR, true);
@@ -66,10 +67,10 @@ public class PortWidget extends Widget<PortWidget> {
 
     private void drawName() {
         String name = item.getDisplayName();
-        float scale = textWidth(name) <= MAX_TEXT_WIDTH ? 1f : 0.75f;
+        float scale = TextMetrics.width(name) <= MAX_TEXT_WIDTH ? 1f : 0.75f;
         String shown = Minecraft.getMinecraft().fontRenderer.trimStringToWidth(name, (int) (MAX_TEXT_WIDTH / scale));
 
-        GuiDraw.drawText(shown, textX(textWidth(shown) * scale), 22, scale, NAME_COLOR, true);
+        GuiDraw.drawText(shown, textX(TextMetrics.width(shown) * scale), 22, scale, NAME_COLOR, true);
 
     }
 
@@ -87,10 +88,6 @@ public class PortWidget extends Widget<PortWidget> {
         } else {
             return TEXT_MARGIN;
         }
-    }
-
-    private int textWidth(String text) {
-        return Minecraft.getMinecraft().fontRenderer.getStringWidth(text);
     }
 
 }

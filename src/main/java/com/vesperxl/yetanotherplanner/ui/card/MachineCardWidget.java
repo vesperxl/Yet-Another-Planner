@@ -42,6 +42,7 @@ public class MachineCardWidget extends ParentWidget<MachineCardWidget> implement
     private float worldX, worldY;
     private final CanvasWidget canvas;
     private final double duration;
+    private double machines = 88;
 
     public MachineCardWidget(String title, float worldX, float worldY, double duration, List<Port> inputs,
         List<Port> outputs, Camera camera, CanvasWidget canvas, ItemStack machine) {
@@ -146,7 +147,12 @@ public class MachineCardWidget extends ParentWidget<MachineCardWidget> implement
                 WIDTH / 2 - MachineWidget.WIDTH / 2,
                 FIRST_PORT_Y,
                 height - FIRST_PORT_Y - PORT_MARGIN,
-                machine));
+                machine,
+                this));
+    }
+
+    public double getMachines() {
+        return this.machines;
     }
 
 }

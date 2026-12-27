@@ -38,6 +38,7 @@ def neiVersion = '2.8.176-GTNH'
 def mui1Version = '1.3.4'
 def mui2Version = '2.3.97-1.7.10'
 def gtVersion = '5.09.54.277'
+def angelicaVersion = '2.2.46'
 
 configurations.configureEach {
     resolutionStrategy.force(
@@ -53,4 +54,6 @@ dependencies {
     api("com.github.GTNewHorizons:NotEnoughItems:$neiVersion:dev")
     api("com.github.GTNewHorizons:ModularUI2:$mui2Version:dev")
     implementation("com.github.GTNewHorizons:GT5-Unofficial:$gtVersion:dev")
+    // Vanilla texture animations are extremely slow on Intel Arc
+    runtimeOnlyNonPublishable("com.github.GTNewHorizons:Angelica:$angelicaVersion:dev")
 }

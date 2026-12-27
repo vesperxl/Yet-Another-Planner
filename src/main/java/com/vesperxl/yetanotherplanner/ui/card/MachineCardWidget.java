@@ -1,7 +1,9 @@
 package com.vesperxl.yetanotherplanner.ui.card;
 
 import java.math.BigDecimal;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 import net.minecraft.item.ItemStack;
 
@@ -45,6 +47,7 @@ public class MachineCardWidget extends ParentWidget<MachineCardWidget> implement
     private final CanvasWidget canvas;
     private final double duration;
     private double maxMachines = 0;
+    private final Map<Port, Double> requestedRates = new HashMap<>();
 
     public MachineCardWidget(String title, float worldX, float worldY, double duration, List<Port> inputs,
         List<Port> outputs, Camera camera, CanvasWidget canvas, ItemStack machine) {
@@ -60,7 +63,7 @@ public class MachineCardWidget extends ParentWidget<MachineCardWidget> implement
         this.height = Math.max(FIRST_PORT_Y + Math.max(inputs.size(), outputs.size()) * LINE_HEIGHT + 2, MIN_HEIGHT);
         size(WIDTH, height);
         addMachine(machine);
-
+        requestRate(inputs.get(0), 15);
     }
 
     @Override
@@ -158,7 +161,8 @@ public class MachineCardWidget extends ParentWidget<MachineCardWidget> implement
 
     public double getRunningMachines() {
         if (isAutomatic()) return automaticMachines();
-        return maxMachines;
+        if (requestedRates.isEmpty()) return maxMachines;
+        return Math.min(maxMachines, automaticMachines());
     }
 
     public boolean isAutomatic() {
@@ -166,7 +170,12 @@ public class MachineCardWidget extends ParentWidget<MachineCardWidget> implement
     }
 
     private double automaticMachines() {
-        return 1;
+        if (requestedRates.isEmpty()) return 1;
+        double machines = 0;
+        for (Map.Entry<Port, Double> request : requestedRates.entrySet()) {
+            machines = Math.max(machines, machinesFor(request.getKey(), request.getValue()));
+        }
+        return machines;
     }
 
     public void changeMaxMachines(int step) {
@@ -207,7 +216,24 @@ public class MachineCardWidget extends ParentWidget<MachineCardWidget> implement
     }
 
     public double getRate(Port port) {
-        return (port.amount() / duration) * getRunningMachines();
+        return ratePerMachine(port) * getRunningMachines();
+    }
+
+    private double ratePerMachine(Port port) {
+        return port.amount() / duration;
+    }
+
+    private double machinesFor(Port port, double rate) {
+        return rate / ratePerMachine(port);
+    }
+
+    public void requestRate(Port port, double rate) {
+        if (rate <= 0) {
+            requestedRates.remove(port);
+        } else {
+            requestedRates.put(port, rate);
+        }
+
     }
 
 }

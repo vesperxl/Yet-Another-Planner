@@ -261,4 +261,16 @@ public class MachineCardWidget extends ParentWidget<MachineCardWidget> implement
 
     }
 
+    public boolean isRequested(Port port) {
+        return requestedRates.containsKey(port);
+    }
+
+    public void toggleRequest(Port port) {
+        if (isRequested(port)) {
+            requestRate(port, 0);
+        } else {
+            requestRate(port, getRate(port));
+        }
+    }
+
 }

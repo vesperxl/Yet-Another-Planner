@@ -38,6 +38,7 @@ public class PortWidget extends ParentWidget<PortWidget> {
         this.card = card;
         this.output = output;
         child(new PortRateWidget(boxX(), card, port));
+        child(new RateModeWidget(boxX() - 12, card, port));
 
     }
 

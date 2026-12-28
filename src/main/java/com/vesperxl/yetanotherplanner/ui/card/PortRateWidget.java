@@ -2,6 +2,8 @@ package com.vesperxl.yetanotherplanner.ui.card;
 
 import java.util.regex.Pattern;
 
+import org.jetbrains.annotations.NotNull;
+
 import com.cleanroommc.modularui.api.UpOrDown;
 import com.cleanroommc.modularui.api.widget.Interactable;
 import com.vesperxl.yetanotherplanner.model.Port;
@@ -34,6 +36,18 @@ public class PortRateWidget extends SetBoxWidget {
         card.stepRequestedRate(port, scrollDirection.modifier * step);
         setText(card.getRequestText(port));
         return true;
+
+    }
+
+    @Override
+    public @NotNull Result onMousePressed(int mouseButton) {
+        if (mouseButton == 2) {
+            card.requestRate(port, 0);
+            setText("");
+            return Result.STOP;
+        }
+
+        return super.onMousePressed(mouseButton);
 
     }
 }

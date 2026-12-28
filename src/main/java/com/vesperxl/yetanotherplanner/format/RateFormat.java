@@ -24,4 +24,27 @@ public class RateFormat {
             .stripTrailingZeros()
             .toPlainString();
     }
+
+    public static double parse(String text) {
+        int slash = text.indexOf('/');
+        if (slash < 0) return parseAmount(text);
+        return parseAmount(text.substring(0, slash)) / parseAmount(text.substring(slash + 1));
+    }
+
+    private static double parseAmount(String text) {
+
+        for (int i = 1; i < SUFFIXES.size(); i++) {
+            if (text.toUpperCase()
+                .endsWith(
+                    SUFFIXES.get(i)
+                        .toUpperCase())) {
+                text = text.substring(0, text.length() - 1);
+                double nb = Double.parseDouble(text);
+                nb *= Math.pow(1000, i);
+                return nb;
+            }
+        }
+
+        return Double.parseDouble(text);
+    }
 }

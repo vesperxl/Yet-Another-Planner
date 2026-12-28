@@ -32,7 +32,7 @@ public class MachineWidget extends ParentWidget<MachineWidget> {
         pos(x, y);
         size(WIDTH, height);
         this.card = card;
-        child(new MachineLimitWidget(card, 40, limitY()));
+        child(new MachineLimitWidget(40, limitY(), card));
     }
 
     @Override

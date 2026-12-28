@@ -1,0 +1,39 @@
+package com.vesperxl.yetanotherplanner.ui.card;
+
+import java.util.regex.Pattern;
+
+import com.cleanroommc.modularui.api.UpOrDown;
+import com.cleanroommc.modularui.api.widget.Interactable;
+import com.vesperxl.yetanotherplanner.model.Port;
+
+public class PortRateWidget extends SetBoxWidget {
+
+    public static final int WIDTH = 59;
+    private static final int HEIGHT = 10;
+
+    private final MachineCardWidget card;
+    private final Port port;
+
+    public PortRateWidget(int x, MachineCardWidget card, Port port) {
+        super(x, 26, WIDTH, HEIGHT, () -> card.getRequestText(port), text -> card.setRequestText(port, text));
+        setMaxLength(9);
+        this.card = card;
+        this.port = port;
+        setPattern(Pattern.compile("[0-9.kKmMgGtT/]*"));
+    }
+
+    @Override
+    public boolean onMouseScroll(UpOrDown scrollDirection, int amount) {
+        if (!isHovering()) return false;
+        int step = 1;
+        if (Interactable.hasShiftDown()) {
+            step = 100;
+        } else if (Interactable.hasControlDown()) {
+            step = 10;
+        }
+        card.stepRequestedRate(port, scrollDirection.modifier * step);
+        setText(card.getRequestText(port));
+        return true;
+
+    }
+}

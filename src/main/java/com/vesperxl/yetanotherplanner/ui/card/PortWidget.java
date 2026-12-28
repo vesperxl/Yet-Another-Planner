@@ -5,12 +5,12 @@ import net.minecraft.client.Minecraft;
 import com.cleanroommc.modularui.drawable.GuiDraw;
 import com.cleanroommc.modularui.screen.viewport.ModularGuiContext;
 import com.cleanroommc.modularui.theme.WidgetThemeEntry;
-import com.cleanroommc.modularui.widget.Widget;
+import com.cleanroommc.modularui.widget.ParentWidget;
 import com.vesperxl.yetanotherplanner.format.RateFormat;
 import com.vesperxl.yetanotherplanner.model.Port;
 import com.vesperxl.yetanotherplanner.ui.TextMetrics;
 
-public class PortWidget extends Widget<PortWidget> {
+public class PortWidget extends ParentWidget<PortWidget> {
 
     public static final int WIDTH = 112;
     public static final int HEIGHT = 38;
@@ -23,6 +23,8 @@ public class PortWidget extends Widget<PortWidget> {
     private static final int ICON_SIZE = 32;
     private static final int ICON_MARGIN = 3;
     private static final int MAX_TEXT_WIDTH = WIDTH - (TEXT_MARGIN + 2);
+    private static final int BOX_INPUT_X = 49;
+    private static final int BOX_OUTPUT_MARGIN = 37;
 
     private final Port port;
     private final MachineCardWidget card;
@@ -35,6 +37,7 @@ public class PortWidget extends Widget<PortWidget> {
         this.port = port;
         this.card = card;
         this.output = output;
+        child(new PortRateWidget(boxX(), card, port));
 
     }
 
@@ -60,9 +63,9 @@ public class PortWidget extends Widget<PortWidget> {
         float totalWidth = rateWidth + 1 + TextMetrics.width(unit);
         float startX = textX(totalWidth);
 
-        GuiDraw.drawText(strRate, startX, 8, RATE_SCALE, RATE_COLOR, true);
+        GuiDraw.drawText(strRate, startX, 3, RATE_SCALE, RATE_COLOR, true);
 
-        GuiDraw.drawText(unit, startX + rateWidth + 1, 12, 1f, NAME_COLOR, true);
+        GuiDraw.drawText(unit, startX + rateWidth + 1, 7, 1f, NAME_COLOR, true);
     }
 
     private void drawName() {
@@ -71,7 +74,7 @@ public class PortWidget extends Widget<PortWidget> {
         float scale = TextMetrics.width(name) <= MAX_TEXT_WIDTH ? 1f : 0.75f;
         String shown = Minecraft.getMinecraft().fontRenderer.trimStringToWidth(name, (int) (MAX_TEXT_WIDTH / scale));
 
-        GuiDraw.drawText(shown, textX(TextMetrics.width(shown) * scale), 22, scale, NAME_COLOR, true);
+        GuiDraw.drawText(shown, textX(TextMetrics.width(shown) * scale), 17, scale, NAME_COLOR, true);
 
     }
 
@@ -88,6 +91,14 @@ public class PortWidget extends Widget<PortWidget> {
             return WIDTH - TEXT_MARGIN - width;
         } else {
             return TEXT_MARGIN;
+        }
+    }
+
+    private int boxX() {
+        if (output) {
+            return WIDTH - BOX_OUTPUT_MARGIN - PortRateWidget.WIDTH;
+        } else {
+            return BOX_INPUT_X;
         }
     }
 

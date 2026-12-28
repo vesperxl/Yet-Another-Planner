@@ -16,6 +16,7 @@ import com.cleanroommc.modularui.screen.viewport.ModularGuiContext;
 import com.cleanroommc.modularui.theme.WidgetThemeEntry;
 import com.cleanroommc.modularui.widget.ParentWidget;
 import com.cleanroommc.modularui.widget.sizer.Area;
+import com.vesperxl.yetanotherplanner.format.RateFormat;
 import com.vesperxl.yetanotherplanner.model.Port;
 import com.vesperxl.yetanotherplanner.ui.canvas.Camera;
 import com.vesperxl.yetanotherplanner.ui.canvas.CanvasWidget;
@@ -63,7 +64,6 @@ public class MachineCardWidget extends ParentWidget<MachineCardWidget> implement
         this.height = Math.max(FIRST_PORT_Y + Math.max(inputs.size(), outputs.size()) * LINE_HEIGHT + 2, MIN_HEIGHT);
         size(WIDTH, height);
         addMachine(machine);
-        requestRate(inputs.get(0), 15);
     }
 
     @Override
@@ -181,10 +181,9 @@ public class MachineCardWidget extends ParentWidget<MachineCardWidget> implement
     public void changeMaxMachines(int step) {
 
         if (isAutomatic()) {
-            double running = getRunningMachines();
-            maxMachines = step > 0 ? Math.max(1, Math.ceil(running)) : Math.max(Math.ceil(running) - 1, 0);
+            maxMachines = Math.max(1, Math.ceil(getRunningMachines() - 0.000001));
         } else {
-            maxMachines = Math.max(maxMachines + step, 0);
+            maxMachines = Math.max(Math.round(maxMachines) + step, 0);
         }
     }
 
@@ -233,6 +232,32 @@ public class MachineCardWidget extends ParentWidget<MachineCardWidget> implement
         } else {
             requestedRates.put(port, rate);
         }
+    }
+
+    public String getRequestText(Port port) {
+
+        Double rate = requestedRates.get(port);
+        return rate == null ? "" : RateFormat.format(rate);
+    }
+
+    public void setRequestText(Port port, String text) {
+        if (text.equals(getRequestText(port))) return;
+        if (text.isEmpty()) {
+            requestRate(port, 0);
+            return;
+        }
+        try {
+            double rate = RateFormat.parse(text);
+            if (rate > 0 && Double.isFinite(rate)) requestRate(port, rate);
+        } catch (NumberFormatException e) {
+            // Invalid text: keep the previous request
+        }
+    }
+
+    public void stepRequestedRate(Port port, int step) {
+
+        double current = requestedRates.getOrDefault(port, getRate(port));
+        requestRate(port, Math.round(current) + step);
 
     }
 

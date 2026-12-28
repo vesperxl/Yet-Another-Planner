@@ -1,4 +1,4 @@
-package com.vesperxl.yetanotherplanner.ui.card;
+package com.vesperxl.yetanotherplanner.ui.card.port;
 
 import net.minecraft.client.Minecraft;
 
@@ -9,6 +9,7 @@ import com.cleanroommc.modularui.widget.ParentWidget;
 import com.vesperxl.yetanotherplanner.format.RateFormat;
 import com.vesperxl.yetanotherplanner.model.Port;
 import com.vesperxl.yetanotherplanner.ui.TextMetrics;
+import com.vesperxl.yetanotherplanner.ui.card.MachineCardWidget;
 
 public class PortWidget extends ParentWidget<PortWidget> {
 

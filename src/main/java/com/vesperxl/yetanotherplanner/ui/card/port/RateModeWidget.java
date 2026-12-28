@@ -1,4 +1,4 @@
-package com.vesperxl.yetanotherplanner.ui.card;
+package com.vesperxl.yetanotherplanner.ui.card.port;
 
 import org.jetbrains.annotations.NotNull;
 
@@ -10,6 +10,7 @@ import com.cleanroommc.modularui.theme.WidgetThemeEntry;
 import com.cleanroommc.modularui.widget.Widget;
 import com.vesperxl.yetanotherplanner.model.Port;
 import com.vesperxl.yetanotherplanner.ui.TextMetrics;
+import com.vesperxl.yetanotherplanner.ui.card.MachineCardWidget;
 
 public class RateModeWidget extends Widget<RateModeWidget> implements Interactable {
 
@@ -33,9 +34,8 @@ public class RateModeWidget extends Widget<RateModeWidget> implements Interactab
 
     @Override
     public void draw(ModularGuiContext context, WidgetThemeEntry<?> widgetTheme) {
-        GuiDraw.drawRect(0, 0, SIZE, SIZE, BACKGROUND);
-        GuiDraw.drawBorderInsideXYWH(0, 0, SIZE, SIZE, BORDER);
         GuiDraw.drawRect(0, 0, SIZE, SIZE, isHovering() ? BACKGROUND_HOVER : BACKGROUND);
+        GuiDraw.drawBorderInsideXYWH(0, 0, SIZE, SIZE, BORDER);
         String text = card.isRequested(port) ? "=" : "~";
         int color = card.isRequested(port) ? EXACT : ANY;
         float x = (SIZE - TextMetrics.width(text) + 1) / 2f;

@@ -1,4 +1,4 @@
-package com.vesperxl.yetanotherplanner.ui.card;
+package com.vesperxl.yetanotherplanner.ui.card.port;
 
 import java.util.regex.Pattern;
 
@@ -7,6 +7,8 @@ import org.jetbrains.annotations.NotNull;
 import com.cleanroommc.modularui.api.UpOrDown;
 import com.cleanroommc.modularui.api.widget.Interactable;
 import com.vesperxl.yetanotherplanner.model.Port;
+import com.vesperxl.yetanotherplanner.ui.card.MachineCardWidget;
+import com.vesperxl.yetanotherplanner.ui.card.SetBoxWidget;
 
 public class PortRateWidget extends SetBoxWidget {
 

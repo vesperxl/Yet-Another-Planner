@@ -20,6 +20,7 @@ import com.vesperxl.yetanotherplanner.format.RateFormat;
 import com.vesperxl.yetanotherplanner.model.Port;
 import com.vesperxl.yetanotherplanner.ui.canvas.Camera;
 import com.vesperxl.yetanotherplanner.ui.canvas.CanvasWidget;
+import com.vesperxl.yetanotherplanner.ui.card.port.PortWidget;
 
 public class MachineCardWidget extends ParentWidget<MachineCardWidget> implements IDraggable {
 

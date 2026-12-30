@@ -26,10 +26,11 @@ public class PlannerScreen extends CustomModularScreen {
     @Override
     public @NotNull ModularPanel buildUI(ModularGuiContext context) {
 
+        CanvasWidget canvas = new CanvasWidget();
         ModularPanel panel = ModularPanel.defaultPanel("planner_main")
             .fullScreenInvisible()
             .child(
-                new CanvasWidget().full()
+                canvas.full()
                     .addCard(
                         "Electric Blast Furnace",
                         40,
@@ -58,7 +59,8 @@ public class PlannerScreen extends CustomModularScreen {
                 IKey.str("Yet Another Planner")
                     .color(0xFFF5F5F5)
                     .asWidget()
-                    .pos(8, 8));
+                    .pos(8, 8))
+            .child(new RateUnitWidget(canvas));
         return panel;
     }
 }

@@ -29,7 +29,6 @@ public class PortWidget extends ParentWidget<PortWidget> {
 
     private final Port port;
     private final MachineCardWidget card;
-    private String unit = "/s";
     private final boolean output;
 
     public PortWidget(int x, int y, Port port, MachineCardWidget card, boolean output) {
@@ -59,15 +58,27 @@ public class PortWidget extends ParentWidget<PortWidget> {
     }
 
     private void drawRate() {
-        String strRate = RateFormat.format(card.getRate(port));
+        String strRate = RateFormat.format(
+            card.getUnit()
+                .fromPerSecond(card.getRate(port)));
 
         float rateWidth = TextMetrics.width(strRate) * RATE_SCALE;
-        float totalWidth = rateWidth + 1 + TextMetrics.width(unit);
+        float totalWidth = rateWidth + 1
+            + TextMetrics.width(
+                card.getUnit()
+                    .suffix());
         float startX = textX(totalWidth);
 
         GuiDraw.drawText(strRate, startX, 3, RATE_SCALE, RATE_COLOR, true);
 
-        GuiDraw.drawText(unit, startX + rateWidth + 1, 7, 1f, NAME_COLOR, true);
+        GuiDraw.drawText(
+            card.getUnit()
+                .suffix(),
+            startX + rateWidth + 1,
+            7,
+            1f,
+            NAME_COLOR,
+            true);
     }
 
     private void drawName() {

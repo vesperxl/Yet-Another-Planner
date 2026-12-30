@@ -17,6 +17,7 @@ import com.cleanroommc.modularui.theme.WidgetThemeEntry;
 import com.cleanroommc.modularui.widget.ParentWidget;
 import com.cleanroommc.modularui.widget.sizer.Area;
 import com.vesperxl.yetanotherplanner.format.RateFormat;
+import com.vesperxl.yetanotherplanner.format.RateUnit;
 import com.vesperxl.yetanotherplanner.model.Port;
 import com.vesperxl.yetanotherplanner.ui.canvas.Camera;
 import com.vesperxl.yetanotherplanner.ui.canvas.CanvasWidget;
@@ -272,6 +273,10 @@ public class MachineCardWidget extends ParentWidget<MachineCardWidget> implement
         } else {
             requestRate(port, getRate(port));
         }
+    }
+
+    public RateUnit getUnit() {
+        return canvas.getUnit();
     }
 
 }

@@ -1,6 +1,7 @@
 package com.vesperxl.yetanotherplanner.format;
 
 import java.math.BigDecimal;
+import java.math.MathContext;
 import java.math.RoundingMode;
 import java.util.List;
 
@@ -18,11 +19,20 @@ public class RateFormat {
     }
 
     private static String round(double value) {
-        return BigDecimal.valueOf(value)
-            .setScale(6, RoundingMode.HALF_UP)
-            .setScale(2, RoundingMode.DOWN)
-            .stripTrailingZeros()
+        BigDecimal nb = BigDecimal.valueOf(value)
+            .setScale(6, RoundingMode.HALF_UP);
+
+        if (nb.compareTo(BigDecimal.ONE) < 0) {
+            nb = nb.round(new MathContext(2, RoundingMode.DOWN));
+        } else if (nb.compareTo(BigDecimal.valueOf(100)) < 0) {
+            nb = nb.setScale(2, RoundingMode.DOWN);
+        } else {
+            nb = nb.setScale(1, RoundingMode.DOWN);
+        }
+
+        return nb.stripTrailingZeros()
             .toPlainString();
+
     }
 
     public static double parse(String text) {

@@ -23,6 +23,10 @@ public enum RateUnit {
         return rate * seconds;
     }
 
+    public double toPerSecond(double rate) {
+        return rate / seconds;
+    }
+
     public RateUnit step(int step) {
         RateUnit[] units = values();
         return units[Math.floorMod(ordinal() + step, units.length)];

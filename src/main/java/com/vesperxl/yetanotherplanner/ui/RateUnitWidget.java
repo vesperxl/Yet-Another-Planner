@@ -67,6 +67,7 @@ public class RateUnitWidget extends Widget<RateUnitWidget> implements Interactab
 
     @Override
     public boolean onMouseScroll(UpOrDown scrollDirection, int amount) {
+        getContext().removeFocus();
         canvas.stepUnit(scrollDirection.modifier);
         return true;
     }

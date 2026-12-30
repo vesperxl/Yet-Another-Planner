@@ -239,7 +239,10 @@ public class MachineCardWidget extends ParentWidget<MachineCardWidget> implement
     public String getRequestText(Port port) {
 
         Double rate = requestedRates.get(port);
-        return rate == null ? "" : RateFormat.format(rate);
+        return rate == null ? ""
+            : RateFormat.format(
+                canvas.getUnit()
+                    .fromPerSecond(rate));
     }
 
     public void setRequestText(Port port, String text) {
@@ -250,7 +253,10 @@ public class MachineCardWidget extends ParentWidget<MachineCardWidget> implement
         }
         try {
             double rate = RateFormat.parse(text);
-            if (rate > 0 && Double.isFinite(rate)) requestRate(port, rate);
+            if (rate > 0 && Double.isFinite(rate)) requestRate(
+                port,
+                canvas.getUnit()
+                    .toPerSecond(rate));
         } catch (NumberFormatException e) {
             // Invalid text: keep the previous request
         }
@@ -259,7 +265,13 @@ public class MachineCardWidget extends ParentWidget<MachineCardWidget> implement
     public void stepRequestedRate(Port port, int step) {
 
         double current = requestedRates.getOrDefault(port, getRate(port));
-        requestRate(port, Math.round(current) + step);
+        current = canvas.getUnit()
+            .fromPerSecond(current) + step;
+        current = Math.round(current);
+        requestRate(
+            port,
+            canvas.getUnit()
+                .toPerSecond(current));
 
     }
 

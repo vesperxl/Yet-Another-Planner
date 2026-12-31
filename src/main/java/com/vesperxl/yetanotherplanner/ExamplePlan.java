@@ -25,14 +25,18 @@ public class ExamplePlan {
                 new Port(new ItemStack(Items.carrot), 12),
                 new Port(new ItemStack(Items.bed), 1),
                 new Port(new ItemStack(Items.redstone), 20000)),
-            List.of(new Port(new ItemStack(Items.gold_ingot), 10)));
+            List.of(new Port(new ItemStack(Items.gold_ingot), 10)),
+            40,
+            40);
 
         MachineNode chemicalReactor = new MachineNode(
             "Chemical Reactor",
             ItemList.Machine_LV_ChemicalReactor.get(1),
             4,
             List.of(new Port(new ItemStack(Items.iron_ingot), 10)),
-            List.of(new Port(new ItemStack(Items.diamond), 10), new Port(new ItemStack(Items.glowstone_dust), 1)));
+            List.of(new Port(new ItemStack(Items.diamond), 10), new Port(new ItemStack(Items.glowstone_dust), 1)),
+            400,
+            40);
 
         Plan plan = new Plan();
         plan.addMachine(EBF);

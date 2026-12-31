@@ -15,13 +15,17 @@ public class MachineNode {
     private final List<Port> outputs;
     private double maxMachines = 0;
     private final Map<Port, Double> requestedRates = new HashMap<>();
+    private int x;
+    private int y;
 
-    public MachineNode(String title, ItemStack machine, double duration, List<Port> inputs, List<Port> outputs) {
+    public MachineNode(String title, ItemStack machine, double duration, List<Port> inputs, List<Port> outputs, int x,
+        int y) {
         this.title = title;
         this.stack = machine;
         this.duration = duration;
         this.inputs = List.copyOf(inputs);
         this.outputs = List.copyOf(outputs);
+        setPos(x, y);
     }
 
     public double getRunningMachines() {
@@ -110,5 +114,18 @@ public class MachineNode {
 
     public List<Port> getOutputs() {
         return outputs;
+    }
+
+    public void setPos(int x, int y) {
+        this.x = x;
+        this.y = y;
+    }
+
+    public int getX() {
+        return x;
+    }
+
+    public int getY() {
+        return y;
     }
 }

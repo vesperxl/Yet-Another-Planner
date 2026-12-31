@@ -43,13 +43,8 @@ public class CanvasWidget extends ParentWidget<CanvasWidget> implements IDraggab
     private RateUnit unit = RateUnit.SECOND;
 
     public CanvasWidget(Plan plan) {
-        for (int i = 0; i < plan.getMachines()
-            .size(); i++) {
-            addCard(
-                plan.getMachines()
-                    .get(i),
-                40 + 360 * i,
-                40);
+        for (MachineNode node : plan.getMachines()) {
+            addCard(node);
         }
     }
 
@@ -176,8 +171,8 @@ public class CanvasWidget extends ParentWidget<CanvasWidget> implements IDraggab
         return (System.nanoTime() - lastDragNanos) / 1_000_000f;
     }
 
-    private void addCard(MachineNode machine, float x, float y) {
-        child(new MachineCardWidget(machine, x, y, camera, this));
+    private void addCard(MachineNode machine) {
+        child(new MachineCardWidget(machine, camera, this));
     }
 
     public void select(MachineCardWidget card) {

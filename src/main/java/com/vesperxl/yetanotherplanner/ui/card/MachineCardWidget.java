@@ -46,11 +46,11 @@ public class MachineCardWidget extends ParentWidget<MachineCardWidget> implement
     private final CanvasWidget canvas;
     private final MachineNode node;
 
-    public MachineCardWidget(MachineNode node, float worldX, float worldY, Camera camera, CanvasWidget canvas) {
+    public MachineCardWidget(MachineNode node, Camera camera, CanvasWidget canvas) {
         this.node = node;
-        pos(snap(worldX), snap(worldY));
-        this.worldX = snap(worldX);
-        this.worldY = snap(worldY);
+        pos(node.getX(), node.getY());
+        this.worldX = node.getX();
+        this.worldY = node.getY();
         this.camera = camera;
         this.canvas = canvas;
         addPorts(node.getInputs(), false);
@@ -106,8 +106,11 @@ public class MachineCardWidget extends ParentWidget<MachineCardWidget> implement
     public void onDrag(int mouseButton, long timeSinceLastClick) {
         worldX = worldX + (getContext().getAbsMouseX() - lastMouseX) / camera.getZoom();
         worldY = worldY + (getContext().getAbsMouseY() - lastMouseY) / camera.getZoom();
+        int x = snap(worldX);
+        int y = snap(worldY);
 
-        pos(snap(worldX), snap(worldY));
+        pos(x, y);
+        node.setPos(x, y);
         rememberMouse();
     }
 

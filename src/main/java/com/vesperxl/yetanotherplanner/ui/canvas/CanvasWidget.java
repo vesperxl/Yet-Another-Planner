@@ -15,6 +15,7 @@ import com.cleanroommc.modularui.widget.ParentWidget;
 import com.cleanroommc.modularui.widget.sizer.Area;
 import com.vesperxl.yetanotherplanner.format.RateUnit;
 import com.vesperxl.yetanotherplanner.model.MachineNode;
+import com.vesperxl.yetanotherplanner.model.Plan;
 import com.vesperxl.yetanotherplanner.ui.card.MachineCardWidget;
 
 public class CanvasWidget extends ParentWidget<CanvasWidget> implements IDraggable, Interactable, IViewport {
@@ -40,6 +41,17 @@ public class CanvasWidget extends ParentWidget<CanvasWidget> implements IDraggab
     private MachineCardWidget selectedCard = null;
 
     private RateUnit unit = RateUnit.SECOND;
+
+    public CanvasWidget(Plan plan) {
+        for (int i = 0; i < plan.getMachines()
+            .size(); i++) {
+            addCard(
+                plan.getMachines()
+                    .get(i),
+                40 + 360 * i,
+                40);
+        }
+    }
 
     @Override
     public void draw(ModularGuiContext context, WidgetThemeEntry<?> widgetTheme) {
@@ -164,8 +176,8 @@ public class CanvasWidget extends ParentWidget<CanvasWidget> implements IDraggab
         return (System.nanoTime() - lastDragNanos) / 1_000_000f;
     }
 
-    public CanvasWidget addCard(MachineNode machine, float x, float y) {
-        return child(new MachineCardWidget(machine, x, y, camera, this));
+    private void addCard(MachineNode machine, float x, float y) {
+        child(new MachineCardWidget(machine, x, y, camera, this));
     }
 
     public void select(MachineCardWidget card) {

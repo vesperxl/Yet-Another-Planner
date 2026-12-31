@@ -5,6 +5,7 @@ import net.minecraft.client.settings.KeyBinding;
 import org.lwjgl.input.Keyboard;
 
 import com.cleanroommc.modularui.factory.ClientGUI;
+import com.vesperxl.yetanotherplanner.model.Plan;
 import com.vesperxl.yetanotherplanner.ui.PlannerScreen;
 
 import cpw.mods.fml.client.registry.ClientRegistry;
@@ -20,6 +21,8 @@ public class ClientProxy extends CommonProxy {
         Keyboard.KEY_F8,
         "key.categories.yetanotherplanner");
 
+    private Plan plan;
+
     @Override
     public void init(FMLInitializationEvent event) {
         super.init(event);
@@ -33,7 +36,10 @@ public class ClientProxy extends CommonProxy {
     @SubscribeEvent
     public void onKeyInput(InputEvent.KeyInputEvent event) {
         if (OPEN_KEY.isPressed()) {
-            ClientGUI.open(new PlannerScreen());
+            if (plan == null) {
+                plan = ExamplePlan.create();
+            }
+            ClientGUI.open(new PlannerScreen(plan));
         }
     }
 }

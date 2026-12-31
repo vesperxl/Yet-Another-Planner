@@ -44,27 +44,27 @@ public class MachineCardWidget extends ParentWidget<MachineCardWidget> implement
     private int lastMouseX, lastMouseY;
     private float worldX, worldY;
     private final CanvasWidget canvas;
-    private final MachineNode machine;
+    private final MachineNode node;
 
-    public MachineCardWidget(MachineNode machine, float worldX, float worldY, Camera camera, CanvasWidget canvas) {
-        this.machine = machine;
+    public MachineCardWidget(MachineNode node, float worldX, float worldY, Camera camera, CanvasWidget canvas) {
+        this.node = node;
         pos(snap(worldX), snap(worldY));
         this.worldX = snap(worldX);
         this.worldY = snap(worldY);
         this.camera = camera;
         this.canvas = canvas;
-        addPorts(machine.getInputs(), false);
-        addPorts(machine.getOutputs(), true);
+        addPorts(node.getInputs(), false);
+        addPorts(node.getOutputs(), true);
         this.height = Math.max(
             FIRST_PORT_Y + Math.max(
-                machine.getInputs()
+                node.getInputs()
                     .size(),
-                machine.getOutputs()
+                node.getOutputs()
                     .size())
                 * LINE_HEIGHT + 2,
             MIN_HEIGHT);
         size(WIDTH, height);
-        addMachine(machine);
+        addMachine(node);
     }
 
     @Override
@@ -75,7 +75,7 @@ public class MachineCardWidget extends ParentWidget<MachineCardWidget> implement
         GuiDraw.drawRect(0, 0, WIDTH, height, SURFACE);
         GuiDraw.drawBorderInsideXYWH(0, 0, WIDTH, height, EDGE);
         GuiDraw.drawRect(1, HEADER_HEIGHT, WIDTH - 2, 1, SEPARATOR);
-        GuiDraw.drawText(machine.getTitle(), TITLE_X, TITLE_Y, TITLE_SCALE, TEXT, true);
+        GuiDraw.drawText(node.getTitle(), TITLE_X, TITLE_Y, TITLE_SCALE, TEXT, true);
         if (isHovering() || canvas.isSelected(this)) {
             GuiDraw.drawBorderOutsideXYWH(0, 0, WIDTH, height, 1, ACCENT);
         }
@@ -161,19 +161,19 @@ public class MachineCardWidget extends ParentWidget<MachineCardWidget> implement
     }
 
     public String getLimitText() {
-        if (machine.isAutomatic()) return "";
-        return BigDecimal.valueOf(machine.getMaxMachines())
+        if (node.isAutomatic()) return "";
+        return BigDecimal.valueOf(node.getMaxMachines())
             .stripTrailingZeros()
             .toPlainString();
     }
 
     public void setLimitText(String text) {
         if (text.isEmpty()) {
-            machine.setMaxMachines(0);
+            node.setMaxMachines(0);
             return;
         }
         try {
-            machine.setMaxMachines(Double.parseDouble(text));
+            node.setMaxMachines(Double.parseDouble(text));
         } catch (NumberFormatException e) {
             // Invalid text: keep the previous limit
         }
@@ -181,7 +181,7 @@ public class MachineCardWidget extends ParentWidget<MachineCardWidget> implement
 
     public String getRequestText(Port port) {
 
-        double rate = machine.getRequestedRate(port);
+        double rate = node.getRequestedRate(port);
         return rate == 0 ? ""
             : RateFormat.format(
                 canvas.getUnit()
@@ -191,12 +191,12 @@ public class MachineCardWidget extends ParentWidget<MachineCardWidget> implement
     public void setRequestText(Port port, String text) {
         if (text.equals(getRequestText(port))) return;
         if (text.isEmpty()) {
-            machine.requestRate(port, 0);
+            node.requestRate(port, 0);
             return;
         }
         try {
             double rate = RateFormat.parse(text);
-            if (rate > 0 && Double.isFinite(rate)) machine.requestRate(
+            if (rate > 0 && Double.isFinite(rate)) node.requestRate(
                 port,
                 canvas.getUnit()
                     .toPerSecond(rate));
@@ -207,11 +207,11 @@ public class MachineCardWidget extends ParentWidget<MachineCardWidget> implement
 
     public void stepRequestedRate(Port port, int step) {
 
-        double current = machine.getRequestedRate(port) == 0 ? machine.getRate(port) : machine.getRequestedRate(port);
+        double current = node.getRequestedRate(port) == 0 ? node.getRate(port) : node.getRequestedRate(port);
         current = canvas.getUnit()
             .fromPerSecond(current) + step;
         current = Math.round(current);
-        machine.requestRate(
+        node.requestRate(
             port,
             canvas.getUnit()
                 .toPerSecond(current));
@@ -223,31 +223,31 @@ public class MachineCardWidget extends ParentWidget<MachineCardWidget> implement
     }
 
     public double getRunningMachines() {
-        return machine.getRunningMachines();
+        return node.getRunningMachines();
     }
 
     public boolean isAutomatic() {
-        return machine.isAutomatic();
+        return node.isAutomatic();
     }
 
     public void changeMaxMachines(int step) {
-        machine.changeMaxMachines(step);
+        node.changeMaxMachines(step);
     }
 
     public void requestRate(Port port, double rate) {
-        machine.requestRate(port, rate);
+        node.requestRate(port, rate);
     }
 
     public boolean isRequested(Port port) {
-        return machine.isRequested(port);
+        return node.isRequested(port);
     }
 
     public void toggleRequest(Port port) {
-        machine.toggleRequest(port);
+        node.toggleRequest(port);
     }
 
     public double getRate(Port port) {
-        return machine.getRate(port);
+        return node.getRate(port);
     }
 
 }

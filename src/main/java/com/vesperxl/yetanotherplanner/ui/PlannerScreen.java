@@ -24,7 +24,7 @@ public class PlannerScreen extends ModularScreen {
                     .color(0xFFF5F5F5)
                     .asWidget()
                     .pos(8, 8))
-            .child(new RateUnitWidget(canvas));
+            .child(new RateUnitWidget(plan));
         return panel;
     }
 }

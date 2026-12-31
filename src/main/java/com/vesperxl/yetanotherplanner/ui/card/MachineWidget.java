@@ -1,12 +1,11 @@
 package com.vesperxl.yetanotherplanner.ui.card;
 
-import net.minecraft.item.ItemStack;
-
 import com.cleanroommc.modularui.drawable.GuiDraw;
 import com.cleanroommc.modularui.screen.viewport.ModularGuiContext;
 import com.cleanroommc.modularui.theme.WidgetThemeEntry;
 import com.cleanroommc.modularui.widget.ParentWidget;
 import com.vesperxl.yetanotherplanner.format.RateFormat;
+import com.vesperxl.yetanotherplanner.model.MachineNode;
 import com.vesperxl.yetanotherplanner.ui.TextMetrics;
 
 public class MachineWidget extends ParentWidget<MachineWidget> {
@@ -22,30 +21,28 @@ public class MachineWidget extends ParentWidget<MachineWidget> {
     private static final float COUNT_SCALE = 1.5f;
 
     private final int height;
-    private final ItemStack machine;
-    private final MachineCardWidget card;
+    private final MachineNode node;
 
-    public MachineWidget(int x, int y, int height, ItemStack machine, MachineCardWidget card) {
+    public MachineWidget(int x, int y, int height, MachineNode node) {
 
         this.height = height;
-        this.machine = machine;
         pos(x, y);
         size(WIDTH, height);
-        this.card = card;
-        child(new MachineLimitWidget(40, limitY(), card));
+        this.node = node;
+        child(new MachineLimitWidget(40, limitY(), node));
     }
 
     @Override
     public void draw(ModularGuiContext context, WidgetThemeEntry<?> widgetTheme) {
         GuiDraw.drawRect(0, 0, WIDTH, height, BACKGROUND);
         GuiDraw.drawBorderInsideXYWH(0, 0, WIDTH, height, BORDER);
-        GuiDraw.drawItem(machine, WIDTH / 2 - ICON_SIZE / 2, imageY(), ICON_SIZE, ICON_SIZE, 0);
-        String machineCount = "x" + RateFormat.format(card.getRunningMachines());
+        GuiDraw.drawItem(node.getStack(), WIDTH / 2 - ICON_SIZE / 2, imageY(), ICON_SIZE, ICON_SIZE, 0);
+        String machineCount = "x" + RateFormat.format(node.getRunningMachines());
         float countWidth = TextMetrics.width(machineCount) * COUNT_SCALE;
         GuiDraw.drawText(machineCount, WIDTH / 2 - countWidth / 2, countY(), COUNT_SCALE, COUNT_COLOR, true);
 
         String text;
-        if (card.isAutomatic()) {
+        if (node.isAutomatic()) {
             text = "Any";
         } else {
             text = "Up to";

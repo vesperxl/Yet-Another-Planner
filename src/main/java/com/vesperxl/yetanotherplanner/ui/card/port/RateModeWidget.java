@@ -8,9 +8,9 @@ import com.cleanroommc.modularui.drawable.GuiDraw;
 import com.cleanroommc.modularui.screen.viewport.ModularGuiContext;
 import com.cleanroommc.modularui.theme.WidgetThemeEntry;
 import com.cleanroommc.modularui.widget.Widget;
+import com.vesperxl.yetanotherplanner.model.MachineNode;
 import com.vesperxl.yetanotherplanner.model.Port;
 import com.vesperxl.yetanotherplanner.ui.TextMetrics;
-import com.vesperxl.yetanotherplanner.ui.card.MachineCardWidget;
 
 public class RateModeWidget extends Widget<RateModeWidget> implements Interactable {
 
@@ -22,13 +22,13 @@ public class RateModeWidget extends Widget<RateModeWidget> implements Interactab
     private static final int ANY = 0xFF9A9CA4;
     private static final int EXACT = 0xFFFFD257;
 
-    private final MachineCardWidget card;
+    private final MachineNode node;
     private final Port port;
 
-    public RateModeWidget(int x, MachineCardWidget card, Port port) {
+    public RateModeWidget(int x, MachineNode node, Port port) {
         pos(x, Y_POS);
         size(SIZE, SIZE);
-        this.card = card;
+        this.node = node;
         this.port = port;
     }
 
@@ -36,8 +36,8 @@ public class RateModeWidget extends Widget<RateModeWidget> implements Interactab
     public void draw(ModularGuiContext context, WidgetThemeEntry<?> widgetTheme) {
         GuiDraw.drawRect(0, 0, SIZE, SIZE, isHovering() ? BACKGROUND_HOVER : BACKGROUND);
         GuiDraw.drawBorderInsideXYWH(0, 0, SIZE, SIZE, BORDER);
-        String text = card.isRequested(port) ? "=" : "~";
-        int color = card.isRequested(port) ? EXACT : ANY;
+        String text = node.isRequested(port) ? "=" : "~";
+        int color = node.isRequested(port) ? EXACT : ANY;
         float x = (SIZE - TextMetrics.width(text) + 1) / 2f;
         GuiDraw.drawText(text, x, 1, 1f, color, true);
 
@@ -51,7 +51,7 @@ public class RateModeWidget extends Widget<RateModeWidget> implements Interactab
     @Override
     public @NotNull Result onMouseTapped(int mouseButton) {
         if (mouseButton == 0) {
-            card.toggleRequest(port);
+            node.toggleRequest(port);
         }
 
         return Result.SUCCESS;
@@ -60,7 +60,7 @@ public class RateModeWidget extends Widget<RateModeWidget> implements Interactab
 
     @Override
     public boolean onMouseScroll(UpOrDown scrollDirection, int amount) {
-        card.toggleRequest(port);
+        node.toggleRequest(port);
 
         return true;
     }

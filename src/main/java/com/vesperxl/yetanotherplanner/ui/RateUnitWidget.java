@@ -8,7 +8,7 @@ import com.cleanroommc.modularui.drawable.GuiDraw;
 import com.cleanroommc.modularui.screen.viewport.ModularGuiContext;
 import com.cleanroommc.modularui.theme.WidgetThemeEntry;
 import com.cleanroommc.modularui.widget.Widget;
-import com.vesperxl.yetanotherplanner.ui.canvas.CanvasWidget;
+import com.vesperxl.yetanotherplanner.model.Plan;
 
 public class RateUnitWidget extends Widget<RateUnitWidget> implements Interactable {
 
@@ -22,12 +22,12 @@ public class RateUnitWidget extends Widget<RateUnitWidget> implements Interactab
     private static final int TEXT = 0xFFE8E9EE;
     private static final int Y_TEXT = 4;
 
-    private final CanvasWidget canvas;
+    private final Plan plan;
 
-    public RateUnitWidget(CanvasWidget canvas) {
+    public RateUnitWidget(Plan plan) {
         pos(X_POS, Y_POS);
         size(WIDTH, HEIGHT);
-        this.canvas = canvas;
+        this.plan = plan;
     }
 
     @Override
@@ -35,11 +35,11 @@ public class RateUnitWidget extends Widget<RateUnitWidget> implements Interactab
         GuiDraw.drawRect(0, 0, WIDTH, HEIGHT, isHovering() ? HOVER : BACKGROUND);
         GuiDraw.drawBorderInsideXYWH(0, 0, WIDTH, HEIGHT, BORDER);
         float x = (WIDTH - TextMetrics.width(
-            canvas.getUnit()
+            plan.getUnit()
                 .suffix())
             + 1) / 2f;
         GuiDraw.drawText(
-            canvas.getUnit()
+            plan.getUnit()
                 .suffix(),
             x,
             Y_TEXT,
@@ -52,9 +52,9 @@ public class RateUnitWidget extends Widget<RateUnitWidget> implements Interactab
     @Override
     public @NotNull Result onMouseTapped(int mouseButton) {
         if (mouseButton == 0) {
-            canvas.stepUnit(1);
+            plan.stepUnit(1);
         } else if (mouseButton == 1) {
-            canvas.stepUnit(-1);
+            plan.stepUnit(-1);
         }
 
         return Result.SUCCESS;
@@ -68,7 +68,7 @@ public class RateUnitWidget extends Widget<RateUnitWidget> implements Interactab
     @Override
     public boolean onMouseScroll(UpOrDown scrollDirection, int amount) {
         getContext().removeFocus();
-        canvas.stepUnit(scrollDirection.modifier);
+        plan.stepUnit(scrollDirection.modifier);
         return true;
     }
 }

@@ -9,9 +9,12 @@ import com.cleanroommc.modularui.api.widget.Interactable;
 import com.cleanroommc.modularui.drawable.GuiDraw;
 import com.cleanroommc.modularui.screen.viewport.ModularGuiContext;
 import com.cleanroommc.modularui.theme.TextFieldTheme;
+import com.cleanroommc.modularui.value.StringValue;
+import com.vesperxl.yetanotherplanner.format.RateFormat;
+import com.vesperxl.yetanotherplanner.model.MachineNode;
+import com.vesperxl.yetanotherplanner.model.Plan;
 import com.vesperxl.yetanotherplanner.model.Port;
 import com.vesperxl.yetanotherplanner.ui.TextMetrics;
-import com.vesperxl.yetanotherplanner.ui.card.MachineCardWidget;
 import com.vesperxl.yetanotherplanner.ui.card.SetBoxWidget;
 
 public class PortRateWidget extends SetBoxWidget {
@@ -21,15 +24,19 @@ public class PortRateWidget extends SetBoxWidget {
     private static final int UNIT = 0xFF8A8E97;
     private static final int TEXT = 0xFFFFD257;
 
-    private final MachineCardWidget card;
+    private final MachineNode node;
     private final Port port;
+    private final Plan plan;
 
-    public PortRateWidget(int x, MachineCardWidget card, Port port) {
-        super(x, 26, WIDTH, HEIGHT, () -> card.getRequestText(port), text -> card.setRequestText(port, text));
+    public PortRateWidget(int x, MachineNode node, Plan plan, Port port) {
+        super(x, 26, WIDTH, HEIGHT);
         setMaxLength(9);
-        this.card = card;
+        this.node = node;
         this.port = port;
+        this.plan = plan;
         setPattern(Pattern.compile("[0-9.kKmMgGtT/]*"));
+        value(new StringValue.Dynamic(this::getRequestText, this::setRequestText));
+
     }
 
     @Override
@@ -39,7 +46,7 @@ public class PortRateWidget extends SetBoxWidget {
             return;
         }
         String rate = getText();
-        String unit = card.getUnit()
+        String unit = plan.getUnit()
             .suffix();
         float unitOffset = TextMetrics.width(rate) + 1;
 
@@ -57,8 +64,8 @@ public class PortRateWidget extends SetBoxWidget {
         } else if (Interactable.hasControlDown()) {
             step = 10;
         }
-        card.stepRequestedRate(port, scrollDirection.modifier * step);
-        setText(card.getRequestText(port));
+        stepRequestedRate(scrollDirection.modifier * step);
+        setText(getRequestText());
         return true;
 
     }
@@ -66,7 +73,7 @@ public class PortRateWidget extends SetBoxWidget {
     @Override
     public @NotNull Result onMousePressed(int mouseButton) {
         if (mouseButton == 2) {
-            card.requestRate(port, 0);
+            node.requestRate(port, 0);
             setText("");
             return Result.STOP;
         }
@@ -74,4 +81,44 @@ public class PortRateWidget extends SetBoxWidget {
         return super.onMousePressed(mouseButton);
 
     }
+
+    private void setRequestText(String text) {
+        if (text.equals(getRequestText())) return;
+        if (text.isEmpty()) {
+            node.requestRate(port, 0);
+            return;
+        }
+        try {
+            double rate = RateFormat.parse(text);
+            if (rate > 0 && Double.isFinite(rate)) node.requestRate(
+                port,
+                plan.getUnit()
+                    .toPerSecond(rate));
+        } catch (NumberFormatException e) {
+            // Invalid text: keep the previous request
+        }
+    }
+
+    private String getRequestText() {
+
+        double rate = node.getRequestedRate(port);
+        return rate == 0 ? ""
+            : RateFormat.format(
+                plan.getUnit()
+                    .fromPerSecond(rate));
+    }
+
+    private void stepRequestedRate(int step) {
+
+        double current = node.getRequestedRate(port) == 0 ? node.getRate(port) : node.getRequestedRate(port);
+        current = plan.getUnit()
+            .fromPerSecond(current) + step;
+        current = Math.round(current);
+        node.requestRate(
+            port,
+            plan.getUnit()
+                .toPerSecond(current));
+
+    }
+
 }

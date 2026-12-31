@@ -1,6 +1,5 @@
 package com.vesperxl.yetanotherplanner.ui.card;
 
-import java.math.BigDecimal;
 import java.util.List;
 
 import org.jetbrains.annotations.Nullable;
@@ -12,8 +11,6 @@ import com.cleanroommc.modularui.screen.viewport.ModularGuiContext;
 import com.cleanroommc.modularui.theme.WidgetThemeEntry;
 import com.cleanroommc.modularui.widget.ParentWidget;
 import com.cleanroommc.modularui.widget.sizer.Area;
-import com.vesperxl.yetanotherplanner.format.RateFormat;
-import com.vesperxl.yetanotherplanner.format.RateUnit;
 import com.vesperxl.yetanotherplanner.model.MachineNode;
 import com.vesperxl.yetanotherplanner.model.Port;
 import com.vesperxl.yetanotherplanner.ui.canvas.Camera;
@@ -138,7 +135,7 @@ public class MachineCardWidget extends ParentWidget<MachineCardWidget> implement
         int x = output ? WIDTH - PORT_MARGIN - PortWidget.WIDTH : PORT_MARGIN;
         int y = FIRST_PORT_Y;
         for (Port port : ports) {
-            child(new PortWidget(x, y, port, this, output));
+            child(new PortWidget(x, y, port, node, canvas.getPlan(), output));
             y += LINE_HEIGHT;
         }
     }
@@ -159,98 +156,7 @@ public class MachineCardWidget extends ParentWidget<MachineCardWidget> implement
                 WIDTH / 2 - MachineWidget.WIDTH / 2,
                 FIRST_PORT_Y,
                 height - FIRST_PORT_Y - PORT_MARGIN,
-                machine.getStack(),
-                this));
-    }
-
-    public String getLimitText() {
-        if (node.isAutomatic()) return "";
-        return BigDecimal.valueOf(node.getMaxMachines())
-            .stripTrailingZeros()
-            .toPlainString();
-    }
-
-    public void setLimitText(String text) {
-        if (text.isEmpty()) {
-            node.setMaxMachines(0);
-            return;
-        }
-        try {
-            node.setMaxMachines(Double.parseDouble(text));
-        } catch (NumberFormatException e) {
-            // Invalid text: keep the previous limit
-        }
-    }
-
-    public String getRequestText(Port port) {
-
-        double rate = node.getRequestedRate(port);
-        return rate == 0 ? ""
-            : RateFormat.format(
-                canvas.getUnit()
-                    .fromPerSecond(rate));
-    }
-
-    public void setRequestText(Port port, String text) {
-        if (text.equals(getRequestText(port))) return;
-        if (text.isEmpty()) {
-            node.requestRate(port, 0);
-            return;
-        }
-        try {
-            double rate = RateFormat.parse(text);
-            if (rate > 0 && Double.isFinite(rate)) node.requestRate(
-                port,
-                canvas.getUnit()
-                    .toPerSecond(rate));
-        } catch (NumberFormatException e) {
-            // Invalid text: keep the previous request
-        }
-    }
-
-    public void stepRequestedRate(Port port, int step) {
-
-        double current = node.getRequestedRate(port) == 0 ? node.getRate(port) : node.getRequestedRate(port);
-        current = canvas.getUnit()
-            .fromPerSecond(current) + step;
-        current = Math.round(current);
-        node.requestRate(
-            port,
-            canvas.getUnit()
-                .toPerSecond(current));
-
-    }
-
-    public RateUnit getUnit() {
-        return canvas.getUnit();
-    }
-
-    public double getRunningMachines() {
-        return node.getRunningMachines();
-    }
-
-    public boolean isAutomatic() {
-        return node.isAutomatic();
-    }
-
-    public void changeMaxMachines(int step) {
-        node.changeMaxMachines(step);
-    }
-
-    public void requestRate(Port port, double rate) {
-        node.requestRate(port, rate);
-    }
-
-    public boolean isRequested(Port port) {
-        return node.isRequested(port);
-    }
-
-    public void toggleRequest(Port port) {
-        node.toggleRequest(port);
-    }
-
-    public double getRate(Port port) {
-        return node.getRate(port);
+                node));
     }
 
 }

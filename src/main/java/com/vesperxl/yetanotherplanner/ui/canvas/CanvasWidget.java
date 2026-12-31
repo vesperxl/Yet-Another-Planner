@@ -13,7 +13,6 @@ import com.cleanroommc.modularui.theme.WidgetThemeEntry;
 import com.cleanroommc.modularui.utils.Color;
 import com.cleanroommc.modularui.widget.ParentWidget;
 import com.cleanroommc.modularui.widget.sizer.Area;
-import com.vesperxl.yetanotherplanner.format.RateUnit;
 import com.vesperxl.yetanotherplanner.model.MachineNode;
 import com.vesperxl.yetanotherplanner.model.Plan;
 import com.vesperxl.yetanotherplanner.ui.card.MachineCardWidget;
@@ -39,10 +38,10 @@ public class CanvasWidget extends ParentWidget<CanvasWidget> implements IDraggab
     private float dragVelocityY = 0;
     private boolean dragged = false;
     private MachineCardWidget selectedCard = null;
-
-    private RateUnit unit = RateUnit.SECOND;
+    private final Plan plan;
 
     public CanvasWidget(Plan plan) {
+        this.plan = plan;
         for (MachineNode node : plan.getMachines()) {
             addCard(node);
         }
@@ -183,12 +182,7 @@ public class CanvasWidget extends ParentWidget<CanvasWidget> implements IDraggab
         return card == this.selectedCard;
     }
 
-    public RateUnit getUnit() {
-        return unit;
+    public Plan getPlan() {
+        return plan;
     }
-
-    public void stepUnit(int step) {
-        unit = unit.step(step);
-    }
-
 }

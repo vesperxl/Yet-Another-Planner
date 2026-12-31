@@ -7,9 +7,11 @@ import com.cleanroommc.modularui.screen.viewport.ModularGuiContext;
 import com.cleanroommc.modularui.theme.WidgetThemeEntry;
 import com.cleanroommc.modularui.widget.ParentWidget;
 import com.vesperxl.yetanotherplanner.format.RateFormat;
+import com.vesperxl.yetanotherplanner.format.RateUnit;
+import com.vesperxl.yetanotherplanner.model.MachineNode;
+import com.vesperxl.yetanotherplanner.model.Plan;
 import com.vesperxl.yetanotherplanner.model.Port;
 import com.vesperxl.yetanotherplanner.ui.TextMetrics;
-import com.vesperxl.yetanotherplanner.ui.card.MachineCardWidget;
 
 public class PortWidget extends ParentWidget<PortWidget> {
 
@@ -28,17 +30,19 @@ public class PortWidget extends ParentWidget<PortWidget> {
     private static final int BOX_OUTPUT_MARGIN = 37;
 
     private final Port port;
-    private final MachineCardWidget card;
+    private final MachineNode node;
     private final boolean output;
+    private final Plan plan;
 
-    public PortWidget(int x, int y, Port port, MachineCardWidget card, boolean output) {
+    public PortWidget(int x, int y, Port port, MachineNode node, Plan plan, boolean output) {
         pos(x, y);
         size(WIDTH, HEIGHT);
         this.port = port;
-        this.card = card;
+        this.node = node;
         this.output = output;
-        child(new PortRateWidget(boxX(), card, port));
-        child(new RateModeWidget(boxX() - 12, card, port));
+        this.plan = plan;
+        child(new PortRateWidget(boxX(), node, plan, port));
+        child(new RateModeWidget(boxX() - 12, node, port));
 
     }
 
@@ -58,27 +62,16 @@ public class PortWidget extends ParentWidget<PortWidget> {
     }
 
     private void drawRate() {
-        String strRate = RateFormat.format(
-            card.getUnit()
-                .fromPerSecond(card.getRate(port)));
+        RateUnit unit = plan.getUnit();
+        String strRate = RateFormat.format(unit.fromPerSecond(node.getRate(port)));
 
         float rateWidth = TextMetrics.width(strRate) * RATE_SCALE;
-        float totalWidth = rateWidth + 1
-            + TextMetrics.width(
-                card.getUnit()
-                    .suffix());
+        float totalWidth = rateWidth + 1 + TextMetrics.width(unit.suffix());
         float startX = textX(totalWidth);
 
         GuiDraw.drawText(strRate, startX, 3, RATE_SCALE, RATE_COLOR, true);
 
-        GuiDraw.drawText(
-            card.getUnit()
-                .suffix(),
-            startX + rateWidth + 1,
-            7,
-            1f,
-            NAME_COLOR,
-            true);
+        GuiDraw.drawText(unit.suffix(), startX + rateWidth + 1, 7, 1f, NAME_COLOR, true);
     }
 
     private void drawName() {

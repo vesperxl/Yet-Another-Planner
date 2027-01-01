@@ -13,6 +13,7 @@ import com.cleanroommc.modularui.widget.ParentWidget;
 import com.cleanroommc.modularui.widget.sizer.Area;
 import com.vesperxl.yetanotherplanner.model.MachineNode;
 import com.vesperxl.yetanotherplanner.model.Port;
+import com.vesperxl.yetanotherplanner.ui.Anchor;
 import com.vesperxl.yetanotherplanner.ui.canvas.Camera;
 import com.vesperxl.yetanotherplanner.ui.canvas.CanvasWidget;
 import com.vesperxl.yetanotherplanner.ui.card.port.PortWidget;
@@ -132,11 +133,9 @@ public class MachineCardWidget extends ParentWidget<MachineCardWidget> implement
     }
 
     private void addPorts(List<Port> ports, boolean output) {
-        int x = output ? WIDTH - PORT_MARGIN - PortWidget.WIDTH : PORT_MARGIN;
-        int y = FIRST_PORT_Y;
-        for (Port port : ports) {
-            child(new PortWidget(x, y, port, node, canvas.getPlan(), output));
-            y += LINE_HEIGHT;
+        int x = PortX(output);
+        for (int i = 0; i < ports.size(); i++) {
+            child(new PortWidget(x, PortY(i), ports.get(i), node, canvas.getPlan(), output));
         }
     }
 
@@ -159,4 +158,27 @@ public class MachineCardWidget extends ParentWidget<MachineCardWidget> implement
                 node));
     }
 
+    private int PortY(int line) {
+        return FIRST_PORT_Y + line * LINE_HEIGHT;
+    }
+
+    public Anchor anchorOf(Port port, boolean output) {
+        int x = node.getX();
+        int line;
+        if (output) {
+            x += WIDTH;
+            line = node.getOutputs()
+                .indexOf(port);
+        } else {
+            line = node.getInputs()
+                .indexOf(port);
+        }
+        int y = node.getY() + PortY(line) + PortWidget.HEIGHT / 2;
+
+        return new Anchor(x, y);
+    }
+
+    private int PortX(boolean output) {
+        return output ? WIDTH - PORT_MARGIN - PortWidget.WIDTH : PORT_MARGIN;
+    }
 }

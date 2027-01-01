@@ -1,5 +1,7 @@
 package com.vesperxl.yetanotherplanner.ui.canvas;
 
+import java.util.HashMap;
+
 import org.jetbrains.annotations.Nullable;
 
 import com.cleanroommc.modularui.api.UpOrDown;
@@ -15,6 +17,9 @@ import com.cleanroommc.modularui.widget.ParentWidget;
 import com.cleanroommc.modularui.widget.sizer.Area;
 import com.vesperxl.yetanotherplanner.model.MachineNode;
 import com.vesperxl.yetanotherplanner.model.Plan;
+import com.vesperxl.yetanotherplanner.model.Wire;
+import com.vesperxl.yetanotherplanner.ui.Anchor;
+import com.vesperxl.yetanotherplanner.ui.WireRenderer;
 import com.vesperxl.yetanotherplanner.ui.card.MachineCardWidget;
 
 public class CanvasWidget extends ParentWidget<CanvasWidget> implements IDraggable, Interactable, IViewport {
@@ -39,6 +44,7 @@ public class CanvasWidget extends ParentWidget<CanvasWidget> implements IDraggab
     private boolean dragged = false;
     private MachineCardWidget selectedCard = null;
     private final Plan plan;
+    private final HashMap<MachineNode, MachineCardWidget> cards = new HashMap<>();
 
     public CanvasWidget(Plan plan) {
         this.plan = plan;
@@ -55,6 +61,22 @@ public class CanvasWidget extends ParentWidget<CanvasWidget> implements IDraggab
         int height = getArea().height;
         GuiDraw.drawRect(0, 0, width, height, BACKGROUND);
         drawDots(width, height);
+
+    }
+
+    @Override
+    public void preDraw(ModularGuiContext context, boolean transformed) {
+        if (!transformed) {
+            return;
+        }
+
+        for (Wire wire : plan.getWires()) {
+            Anchor from = cards.get(wire.sourceMachine())
+                .anchorOf(wire.sourcePort(), true);
+            Anchor to = cards.get(wire.targetMachine())
+                .anchorOf(wire.targetPort(), false);
+            WireRenderer.draw(from, to);
+        }
 
     }
 
@@ -171,7 +193,9 @@ public class CanvasWidget extends ParentWidget<CanvasWidget> implements IDraggab
     }
 
     private void addCard(MachineNode machine) {
-        child(new MachineCardWidget(machine, camera, this));
+        MachineCardWidget cardWidget = new MachineCardWidget(machine, camera, this);
+        child(cardWidget);
+        cards.put(machine, cardWidget);
     }
 
     public void select(MachineCardWidget card) {

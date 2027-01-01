@@ -10,6 +10,7 @@ public class Plan {
 
     private final List<MachineNode> machines = new ArrayList<>();
     private RateUnit unit = RateUnit.SECOND;
+    private final List<Wire> wires = new ArrayList<>();
 
     public void addMachine(MachineNode node) {
         machines.add(node);
@@ -25,6 +26,14 @@ public class Plan {
 
     public void stepUnit(int step) {
         unit = unit.step(step);
+    }
+
+    public void addWire(Wire wire) {
+        wires.add(wire);
+    }
+
+    public List<Wire> getWires() {
+        return Collections.unmodifiableList(wires);
     }
 
 }

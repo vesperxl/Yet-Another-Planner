@@ -133,9 +133,9 @@ public class MachineCardWidget extends ParentWidget<MachineCardWidget> implement
     }
 
     private void addPorts(List<Port> ports, boolean output) {
-        int x = PortX(output);
+        int x = portX(output);
         for (int i = 0; i < ports.size(); i++) {
-            child(new PortWidget(x, PortY(i), ports.get(i), node, canvas.getPlan(), output));
+            child(new PortWidget(x, portY(i), ports.get(i), node, canvas, output));
         }
     }
 
@@ -158,7 +158,7 @@ public class MachineCardWidget extends ParentWidget<MachineCardWidget> implement
                 node));
     }
 
-    private int PortY(int line) {
+    private int portY(int line) {
         return FIRST_PORT_Y + line * LINE_HEIGHT;
     }
 
@@ -173,12 +173,12 @@ public class MachineCardWidget extends ParentWidget<MachineCardWidget> implement
             line = node.getInputs()
                 .indexOf(port);
         }
-        int y = node.getY() + PortY(line) + PortWidget.HEIGHT / 2;
+        int y = node.getY() + portY(line) + PortWidget.HEIGHT / 2;
 
         return new Anchor(x, y);
     }
 
-    private int PortX(boolean output) {
+    private int portX(boolean output) {
         return output ? WIDTH - PORT_MARGIN - PortWidget.WIDTH : PORT_MARGIN;
     }
 }

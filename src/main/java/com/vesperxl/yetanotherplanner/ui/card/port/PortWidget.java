@@ -2,18 +2,23 @@ package com.vesperxl.yetanotherplanner.ui.card.port;
 
 import net.minecraft.client.Minecraft;
 
+import org.jetbrains.annotations.Nullable;
+
+import com.cleanroommc.modularui.api.widget.IDraggable;
 import com.cleanroommc.modularui.drawable.GuiDraw;
 import com.cleanroommc.modularui.screen.viewport.ModularGuiContext;
 import com.cleanroommc.modularui.theme.WidgetThemeEntry;
 import com.cleanroommc.modularui.widget.ParentWidget;
+import com.cleanroommc.modularui.widget.sizer.Area;
 import com.vesperxl.yetanotherplanner.format.RateFormat;
 import com.vesperxl.yetanotherplanner.format.RateUnit;
 import com.vesperxl.yetanotherplanner.model.MachineNode;
-import com.vesperxl.yetanotherplanner.model.Plan;
 import com.vesperxl.yetanotherplanner.model.Port;
 import com.vesperxl.yetanotherplanner.ui.TextMetrics;
+import com.vesperxl.yetanotherplanner.ui.canvas.CanvasWidget;
+import com.vesperxl.yetanotherplanner.ui.canvas.WireDraft;
 
-public class PortWidget extends ParentWidget<PortWidget> {
+public class PortWidget extends ParentWidget<PortWidget> implements IDraggable {
 
     public static final int WIDTH = 112;
     public static final int HEIGHT = 38;
@@ -28,20 +33,21 @@ public class PortWidget extends ParentWidget<PortWidget> {
     private static final int MAX_TEXT_WIDTH = WIDTH - (TEXT_MARGIN + 2);
     private static final int BOX_INPUT_X = 49;
     private static final int BOX_OUTPUT_MARGIN = 37;
+    private boolean moving;
 
     private final Port port;
     private final MachineNode node;
     private final boolean output;
-    private final Plan plan;
+    private final CanvasWidget canvas;
 
-    public PortWidget(int x, int y, Port port, MachineNode node, Plan plan, boolean output) {
+    public PortWidget(int x, int y, Port port, MachineNode node, CanvasWidget canvas, boolean output) {
         pos(x, y);
         size(WIDTH, HEIGHT);
         this.port = port;
         this.node = node;
         this.output = output;
-        this.plan = plan;
-        child(new PortRateWidget(boxX(), node, plan, port));
+        this.canvas = canvas;
+        child(new PortRateWidget(boxX(), node, canvas.getPlan(), port));
         child(new RateModeWidget(boxX() - 12, node, port));
 
     }
@@ -62,7 +68,8 @@ public class PortWidget extends ParentWidget<PortWidget> {
     }
 
     private void drawRate() {
-        RateUnit unit = plan.getUnit();
+        RateUnit unit = canvas.getPlan()
+            .getUnit();
         String strRate = RateFormat.format(unit.fromPerSecond(node.getRate(port)));
 
         float rateWidth = TextMetrics.width(strRate) * RATE_SCALE;
@@ -106,6 +113,47 @@ public class PortWidget extends ParentWidget<PortWidget> {
         } else {
             return BOX_INPUT_X;
         }
+    }
+
+    @Override
+    public void drawMovingState(ModularGuiContext context, float partialTicks) {
+
+    }
+
+    @Override
+    public boolean onDragStart(int button) {
+        if (button == 0) {
+            canvas.setWireDraft(new WireDraft(node, port, output));
+            return true;
+        }
+
+        return false;
+
+    }
+
+    @Override
+    public void onDragEnd(boolean successful) {
+        canvas.setWireDraft(null);
+    }
+
+    @Override
+    public void onDrag(int mouseButton, long timeSinceLastClick) {
+
+    }
+
+    @Override
+    public @Nullable Area getMovingArea() {
+        return null;
+    }
+
+    @Override
+    public boolean isMoving() {
+        return this.moving;
+    }
+
+    @Override
+    public void setMoving(boolean moving) {
+        this.moving = moving;
     }
 
 }

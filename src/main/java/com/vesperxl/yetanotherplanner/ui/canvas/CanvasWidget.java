@@ -3,6 +3,7 @@ package com.vesperxl.yetanotherplanner.ui.canvas;
 import java.util.HashMap;
 
 import org.jetbrains.annotations.Nullable;
+import org.lwjgl.opengl.GL11;
 
 import com.cleanroommc.modularui.api.UpOrDown;
 import com.cleanroommc.modularui.api.layout.IViewport;
@@ -32,6 +33,8 @@ public class CanvasWidget extends ParentWidget<CanvasWidget> implements IDraggab
     private static final int MIN_DOT_SPACING = 6;
     private static final int FULL_DOT_SPACING = 12;
     private static final float MAX_RELEASE_DELAY_MS = 90f;
+    private static final int MID_GAP = 16;
+
     private boolean moving;
 
     private int lastMouseX, lastMouseY;
@@ -45,6 +48,7 @@ public class CanvasWidget extends ParentWidget<CanvasWidget> implements IDraggab
     private MachineCardWidget selectedCard = null;
     private final Plan plan;
     private final HashMap<MachineNode, MachineCardWidget> cards = new HashMap<>();
+    private WireDraft wireDraft = null;
 
     public CanvasWidget(Plan plan) {
         this.plan = plan;
@@ -78,6 +82,27 @@ public class CanvasWidget extends ParentWidget<CanvasWidget> implements IDraggab
             WireRenderer.draw(from, to);
         }
 
+    }
+
+    @Override
+    public void postDraw(ModularGuiContext context, boolean transformed) {
+        if (!transformed || wireDraft == null) {
+            return;
+        }
+
+        Anchor start = cards.get(wireDraft.node())
+            .anchorOf(wireDraft.port(), wireDraft.output());
+        Anchor end = new Anchor(getContext().getMouseX(), getContext().getMouseY());
+
+        int middleX;
+
+        if (wireDraft.output()) {
+            middleX = Math.max(start.x() + MID_GAP, (start.x() + end.x()) / 2);
+        } else {
+            middleX = Math.min(start.x() - MID_GAP, (start.x() + end.x()) / 2);
+        }
+        GL11.glClear(GL11.GL_DEPTH_BUFFER_BIT);
+        WireRenderer.drawInProgressWire(start, end, middleX);
     }
 
     @Override
@@ -208,5 +233,9 @@ public class CanvasWidget extends ParentWidget<CanvasWidget> implements IDraggab
 
     public Plan getPlan() {
         return plan;
+    }
+
+    public void setWireDraft(WireDraft wire) {
+        this.wireDraft = wire;
     }
 }

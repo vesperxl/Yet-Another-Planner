@@ -35,8 +35,12 @@ public class WireRenderer {
             color);
     }
 
-    public static void drawInProgressWire(Anchor from, Anchor to, int middleX) {
-        drawPath(from, to, middleX, PROGRESS_WIDTH, RED);
+    public static void drawInProgressWire(Anchor from, Anchor to, int middleX, boolean valid) {
+        if (!valid) {
+            drawPath(from, to, middleX, PROGRESS_WIDTH, RED);
+        } else {
+            drawPath(from, to, middleX, PROGRESS_WIDTH, GREEN);
+        }
     }
 
 }

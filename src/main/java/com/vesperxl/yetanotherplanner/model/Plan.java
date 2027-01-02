@@ -29,7 +29,12 @@ public class Plan {
     }
 
     public void addWire(Wire wire) {
+        if (wires.contains(wire)) {
+            return;
+        }
+
         wires.add(wire);
+
     }
 
     public List<Wire> getWires() {

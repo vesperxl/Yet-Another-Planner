@@ -133,7 +133,7 @@ public class PortWidget extends ParentWidget<PortWidget> implements IDraggable {
 
     @Override
     public void onDragEnd(boolean successful) {
-        canvas.setWireDraft(null);
+        canvas.finishWire(successful);
     }
 
     @Override

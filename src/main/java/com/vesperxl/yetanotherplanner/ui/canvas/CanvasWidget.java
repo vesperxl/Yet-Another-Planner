@@ -18,6 +18,7 @@ import com.cleanroommc.modularui.widget.ParentWidget;
 import com.cleanroommc.modularui.widget.sizer.Area;
 import com.vesperxl.yetanotherplanner.model.MachineNode;
 import com.vesperxl.yetanotherplanner.model.Plan;
+import com.vesperxl.yetanotherplanner.model.Port;
 import com.vesperxl.yetanotherplanner.model.Wire;
 import com.vesperxl.yetanotherplanner.ui.Anchor;
 import com.vesperxl.yetanotherplanner.ui.WireRenderer;
@@ -94,6 +95,18 @@ public class CanvasWidget extends ParentWidget<CanvasWidget> implements IDraggab
             .anchorOf(wireDraft.port(), wireDraft.output());
         Anchor end = new Anchor(getContext().getMouseX(), getContext().getMouseY());
 
+        Wire wire = wireAt(end);
+        boolean valid = false;
+        if (wire != null) {
+            if (wireDraft.output()) {
+                end = cards.get(wire.targetMachine())
+                    .anchorOf(wire.targetPort(), false);
+            } else {
+                end = cards.get(wire.sourceMachine())
+                    .anchorOf(wire.sourcePort(), true);
+            }
+            valid = true;
+        }
         int middleX;
 
         if (wireDraft.output()) {
@@ -101,8 +114,9 @@ public class CanvasWidget extends ParentWidget<CanvasWidget> implements IDraggab
         } else {
             middleX = Math.min(start.x() - MID_GAP, (start.x() + end.x()) / 2);
         }
+
         GL11.glClear(GL11.GL_DEPTH_BUFFER_BIT);
-        WireRenderer.drawInProgressWire(start, end, middleX);
+        WireRenderer.drawInProgressWire(start, end, middleX, valid);
     }
 
     @Override
@@ -237,5 +251,52 @@ public class CanvasWidget extends ParentWidget<CanvasWidget> implements IDraggab
 
     public void setWireDraft(WireDraft wire) {
         this.wireDraft = wire;
+    }
+
+    private MachineCardWidget cardAt(Anchor point) {
+        for (int i = plan.getMachines()
+            .size() - 1; i >= 0; i--) {
+            MachineCardWidget cardWidget = cards.get(
+                plan.getMachines()
+                    .get(i));
+            if (cardWidget.contains(point)) {
+                return cardWidget;
+            }
+        }
+        return null;
+    }
+
+    private Wire wireAt(Anchor point) {
+
+        MachineCardWidget cardWidget = cardAt(point);
+        if (cardWidget != null) {
+            Port port = cardWidget.getNode()
+                .findMatch(wireDraft.port(), wireDraft.output());
+            if (port != null) {
+                if (wireDraft.output()) {
+                    return new Wire(wireDraft.node(), wireDraft.port(), cardWidget.getNode(), port);
+                } else {
+                    return new Wire(cardWidget.getNode(), port, wireDraft.node(), wireDraft.port());
+                }
+            }
+        }
+        return null;
+    }
+
+    private Anchor mouseOnBoard() {
+        int x = Math.round((getContext().getAbsMouseX() - getArea().x - camera.getPanX()) / camera.getZoom());
+        int y = Math.round((getContext().getAbsMouseY() - getArea().y - camera.getPanY()) / camera.getZoom());
+        return new Anchor(x, y);
+    }
+
+    public void finishWire(boolean successful) {
+        if (!successful) {
+            return;
+        }
+        Wire wire = wireAt(mouseOnBoard());
+        if (wire != null) {
+            plan.addWire(wire);
+        }
+        wireDraft = null;
     }
 }

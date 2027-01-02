@@ -8,7 +8,6 @@ import net.minecraft.item.ItemStack;
 import com.vesperxl.yetanotherplanner.model.MachineNode;
 import com.vesperxl.yetanotherplanner.model.Plan;
 import com.vesperxl.yetanotherplanner.model.Port;
-import com.vesperxl.yetanotherplanner.model.Wire;
 
 import gregtech.api.enums.ItemList;
 
@@ -45,7 +44,6 @@ public class ExamplePlan {
         Plan plan = new Plan();
         plan.addMachine(EBF);
         plan.addMachine(chemicalReactor);
-        plan.addWire(new Wire(EBF, output, chemicalReactor, input));
 
         return plan;
     }

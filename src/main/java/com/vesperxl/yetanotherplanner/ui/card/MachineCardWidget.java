@@ -181,4 +181,13 @@ public class MachineCardWidget extends ParentWidget<MachineCardWidget> implement
     private int portX(boolean output) {
         return output ? WIDTH - PORT_MARGIN - PortWidget.WIDTH : PORT_MARGIN;
     }
+
+    public boolean contains(Anchor point) {
+        return (point.x() >= node.getX() && point.x() < node.getX() + WIDTH)
+            && (point.y() >= node.getY() && point.y() < node.getY() + height);
+    }
+
+    public MachineNode getNode() {
+        return node;
+    }
 }

@@ -128,4 +128,15 @@ public class MachineNode {
     public int getY() {
         return y;
     }
+
+    public Port findMatch(Port port, boolean output) {
+        List<Port> ports = output ? inputs : outputs;
+        for (Port p : ports) {
+            if (p.sameItem(port)) {
+                return p;
+            }
+
+        }
+        return null;
+    }
 }
